@@ -3350,8 +3350,10 @@ const __InnerversePage = (() => {
         // A real Framer page, so the query reaches the App testing page (the loader maps /beta-test to it).
         // ROUTES.beta (/app-testing) only works as an in-site route: as a real address it is Framer's 404.
         testHref: "/beta-test?for=innerverse",
-        trailer: IV + "innerverse_trailer_1080.mp4",
-        trailerSmall: IV + "innerverse_trailer_720.mp4",
+        // The bucket lets browsers and Google's cache keep media for a year, so a replaced trailer needs a new
+        // ?v= here. Upload the new videos first, then this bundle. v=2 (Nov 28): the check-in reads "color".
+        trailer: IV + "innerverse_trailer_1080.mp4?v=2",
+        trailerSmall: IV + "innerverse_trailer_720.mp4?v=2",
         poster: IV + "innerverse_trailer_poster.jpg",
         // Captures from the current build (Nov 2026). Replace from Framer any time.
         world1: IV + "ch1_fog.jpg",

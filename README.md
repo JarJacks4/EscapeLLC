@@ -150,6 +150,17 @@ The site is drawn by JavaScript, so on its own the published HTML has no text. `
 
 State on Nov 12 before the change: only `/` ran the new site; `/lucille-ai`, `/community`, `/pricing`, `/innerverse`, `/beta-test`, `/demo-app` and `/privacy-policy` still served the old native Framer pages, and `/terms`, `/safety`, `/delete-account`, `/cookie-policy` and `/consumer-health-data` returned Framer's 404.
 
+## Trailer update of Nov 28 (evening)
+
+The trailer's mood check-in now reads "color" (US spelling; the shot was taken again from the game after the fix). Same file names, new contents: `media/innerverse/innerverse_trailer_1080.mp4` (17,115,514 bytes) and `media/innerverse/innerverse_trailer_720.mp4` (7,437,173 bytes).
+
+The bucket lets browsers and Google's cache keep media for a year, so uploading over the old files alone would leave anyone who already played the trailer, and Google's cache, on the old one. The bundle therefore asks for them as `innerverse_trailer_1080.mp4?v=2` and `innerverse_trailer_720.mp4?v=2`. `media/site/escape-site.js` (278,671 bytes) differs from the Nov 28 bundle only in those two addresses. The loader is unchanged (regen.sh: 496 checks, the SSR test and the browser test pass; `geo/test/ivtrailer.cjs` checks the addresses at 1280 and 390 px), so there is nothing to paste in Framer.
+
+Upload (Cloud Shell), the videos first and then the bundle (the other way round, someone could fetch `?v=2` while the old video is still up, and Google's cache would keep it under the new address): remove old copies with `rm -f ~/innerverse_trailer_*.mp4 ~/escape-site*.js`, upload the two trailer files and `media/site/escape-site.js`, check `ls -l ~/innerverse_trailer_*.mp4 ~/escape-site.js` shows 17115514, 7437173 and 278671, then
+`gcloud storage cp ~/innerverse_trailer_1080.mp4 ~/innerverse_trailer_720.mp4 gs://escape-self-care-505618-escape-media/web/innerverse/ --cache-control="public,max-age=31536000"`
+`gcloud storage cp ~/escape-site.js gs://escape-self-care-505618-escape-media/web/site/escape-site.js --cache-control="public,max-age=300"`
+The next time a video is replaced: upload it, raise its `?v=` in `EscapeSite.tsx` (search "innerverse_trailer"), rebuild the bundle and upload it.
+
 ## Bundle of Nov 28: the Innerverse page
 
 `media/site/escape-site.js` (278,663 bytes) is built from `EscapeSite.tsx` and replaces the Nov 13 bundle once uploaded. What changed:
