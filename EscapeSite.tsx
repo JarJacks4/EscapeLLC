@@ -127,6 +127,8 @@ const LINKS = {
     instagram: "https://www.instagram.com/escapeselfcare",
     facebook: "https://www.facebook.com/profile.php?id=61596011750533",
     linkedin: "https://www.linkedin.com/company/escapeappai/",
+    // Escape on the App Store (Escape Enterprises, iPhone). No country in the path, so Apple opens the visitor's own storefront.
+    appStore: "https://apps.apple.com/app/escape-ai-self-care-companion/id6751171187",
 }
 
 // ───────────────────────── analytics (Meta Pixel, with consent) ─────────────────────────
@@ -1803,10 +1805,10 @@ const __SiteFooter = (() => {
     SiteFooter.defaultProps = {
         tagline: "Self-care that meets you where you are. Guided by Lucille, shaped by how you feel.",
         accessTitle: "Early access",
-        accessBody: "Support the journey and be first in when Escape opens on iOS and Android.",
+        accessBody: "Escape is on the App Store for iPhone. Android is in testing, and early access gets you in first.",
         accessLabel: "Get access",
         accessHref: ROUTES.beta,
-        appStoreUrl: "",
+        appStoreUrl: LINKS.appStore,
         playUrl: "",
         contactEmail: "hello@escapeapp.ai",
         instagramUrl: LINKS.instagram,
@@ -2085,7 +2087,7 @@ const __HomePage = (() => {
                 <ClosingCta
                     eyebrow="A self-care revolution within"
                     title={<>Ready when <span className="esc-gold">you</span> are.</>}
-                    lede="Join the early access list and be first in when Escape opens on iOS and Android."
+                    lede="Escape is on the App Store for iPhone. Android is in testing: join the early access list and be first in."
                     primary={{ label: p.primaryLabel, href: p.primaryHref }}
                     secondary={{ label: "See pricing", href: ROUTES.pricing }}
                     badges appStoreUrl={p.appStoreUrl || undefined} playUrl={p.playUrl || undefined}
@@ -2569,7 +2571,7 @@ const __HomePage = (() => {
         founderQuote: "Not a way out — a way in.",
         founderName: "Jared Jackson",
         founderRole: "Co-founder & CTO, Escape",
-        appStoreUrl: "",
+        appStoreUrl: LINKS.appStore,
         playUrl: "",
     }
 
