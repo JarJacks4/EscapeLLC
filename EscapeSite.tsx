@@ -3345,7 +3345,9 @@ const __InnerversePage = (() => {
     `
 
     InnerversePage.defaultProps = {
-        testHref: ROUTES.beta + "?for=innerverse",
+        // A real Framer page, so the query reaches the App testing page (the loader maps /beta-test to it).
+        // ROUTES.beta (/app-testing) only works as an in-site route: as a real address it is Framer's 404.
+        testHref: "/beta-test?for=innerverse",
         trailer: IV + "innerverse_trailer_1080.mp4",
         trailerSmall: IV + "innerverse_trailer_720.mp4",
         poster: IV + "innerverse_trailer_poster.jpg",
@@ -3539,7 +3541,7 @@ const __BetaPage = (() => {
     const SOURCES = ["TikTok", "Instagram", "A friend", "Discord", "LinkedIn", "Other"]
     const STEPS = ["You", "Your phone", "What you'd love", "Stay in touch"]
 
-    /** The Innerverse page sends visitors here as /app-testing?for=innerverse. */
+    /** The Innerverse page sends visitors here as /beta-test?for=innerverse (a full page load, so the query is in location.search). */
     function wantsInnerverse() {
         if (!isBrowser) return false
         try { return /(^|[?&])for=innerverse(&|$)/.test(window.location.search.replace(/^\?/, "")) } catch { return false }

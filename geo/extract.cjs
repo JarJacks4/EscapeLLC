@@ -12,8 +12,9 @@ const mapHref = (h) => {
     if (!h) return ''
     if (/^(https?:|mailto:|tel:)/.test(h)) return h
     if (h.startsWith('#')) return ''
-    const [p, frag] = h.split('#')
-    return (PUBLIC[p] || p) + (frag ? '#' + frag : '')
+    const [pq, frag] = h.split('#')
+    const [p, q] = pq.split('?')
+    return (PUBLIC[p] || p) + (q ? '?' + q : '') + (frag ? '#' + frag : '')
 }
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const escAttr = (s) => esc(s).replace(/"/g, '&quot;')
