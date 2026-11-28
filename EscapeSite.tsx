@@ -224,7 +224,7 @@ const MOOD_PATHS: Record<MoodId, { title: string; line: string; href: string }> 
     focused: { title: "Talk it through", line: "Meet Lucille, your companion", href: ROUTES.lucille },
     energized: { title: "Grow and earn", line: "Coins, levels and rewards", href: ROUTES.marketplace },
     restless: { title: "See it move", line: "Watch the app in action", href: ROUTES.demo },
-    tired: { title: "Drift somewhere", line: "Preview the 3D Innerverse", href: ROUTES.innerverse },
+    tired: { title: "Drift somewhere", line: "Step into the Innerverse", href: ROUTES.innerverse },
     low: { title: "Start gently", line: "One small step, at your pace", href: ROUTES.home },
 }
 
@@ -1032,7 +1032,7 @@ const __PathGate = (() => {
             after: "What would help right now?",
             options: [
                 breathe(),
-                { kind: "page", ...P.innerverse, title: "Preview the calm 3D worlds", body: "Forests, oceans and starlight, coming to Escape.", time: "2 min browse", icon: "cube" },
+                { kind: "page", ...P.innerverse, title: "Step into the Innerverse", body: "The app's practices, as a game. In testing now.", time: "1 min trailer", icon: "cube" },
                 { kind: "page", ...P.home, title: "Read about Escape", body: "The full tour, whenever you're ready.", time: "3 min read", icon: "book" },
             ],
         },
@@ -1387,7 +1387,7 @@ const __JourneyBanner = (() => {
         { href: ROUTES.marketplace, page: "Marketplace", line: "Coins, levels, rewards" },
         { href: ROUTES.pricing, page: "Pricing", line: "One pass, free for now" },
         { href: ROUTES.demo, page: "App Demo", line: "90-second demo" },
-        { href: ROUTES.innerverse, page: "Innerverse", line: "3D worlds, coming soon" },
+        { href: ROUTES.innerverse, page: "Innerverse", line: "The game, in testing" },
         { href: ROUTES.beta, page: "App Testing", line: "Get early access" },
     ]
 
@@ -1546,7 +1546,7 @@ const __SiteNav = (() => {
             { key: "lucille", label: "Lucille AI", href: p.lucilleHref },
             { key: "marketplace", label: "Marketplace", href: p.marketplaceHref },
             { key: "pricing", label: "Pricing", href: p.pricingHref },
-            { key: "innerverse", label: "Innerverse", href: p.innerverseHref, soon: true },
+            { key: "innerverse", label: "Innerverse", href: p.innerverseHref },
             { key: "beta", label: "App Testing", href: p.betaHref },
         ]
         const light = s.tone === "light"
@@ -1708,7 +1708,7 @@ const __SiteFooter = (() => {
      */
     function SiteFooter(p: Props) {
         const cols = [
-            { title: "Product", links: [["Lucille AI", ROUTES.lucille], ["Pricing", ROUTES.pricing], ["App demo", ROUTES.demo], ["Innerverse · soon", ROUTES.innerverse], ["Discord", LINKS.discord]] },
+            { title: "Product", links: [["Lucille AI", ROUTES.lucille], ["Pricing", ROUTES.pricing], ["App demo", ROUTES.demo], ["Innerverse", ROUTES.innerverse], ["Discord", LINKS.discord]] },
             { title: "Rewards", links: [["Marketplace", ROUTES.marketplace], ["Influencer program", LINKS.influencers], ["Back us on Indiegogo", LINKS.indiegogo], ["Beta Discord", LINKS.discord], ["App testing", ROUTES.beta]] },
             { title: "Company", links: [["Privacy Policy", ROUTES.privacy], ["Consumer Health Data", ROUTES.health], ["Terms of Service", ROUTES.terms], ["Safety", ROUTES.safety], ["Cookie Policy", ROUTES.cookies], ["Contact", `mailto:${p.contactEmail}`]] },
         ]
@@ -2290,7 +2290,7 @@ const __HomePage = (() => {
                                 {CENTERS.map((c) => <span key={c.name} title={c.name} style={{ background: c.color, boxShadow: `0 0 14px ${c.color}` }} />)}
                             </div>
                         </Card>
-                        <Feature icon="cube" title="Innerverse" body="Explore 3D worlds with your own avatar, play mini games and meet people from around the world." soon delay={0.3} />
+                        <Feature icon="cube" title="Innerverse" body="Walk through 3D worlds built from the app's practices, with Lucille as your guide. In testing now." delay={0.3} />
                     </div>
                 </div>
             </section>
@@ -3121,30 +3121,65 @@ const __PricingPage = (() => {
 
 // ═══════════════ InnerversePage ═══════════════
 const __InnerversePage = (() => {
-    // Escape — Innerverse (coming soon) page body. Fill width, auto height.
-    // World screenshots: each world card has an image slot (property controls). Until real renders
-    // are dropped in, the card shows a clearly labeled placeholder.
-
-
-
+    // Escape — Innerverse page body. Fill width, auto height. Rebuilt Nov 28, 2026 from the game as it is.
+    //
+    // Order: the trailer first (a minute of real gameplay answers "what is it" fastest), then what only
+    // Escape's game has (the app's practices as play, the mood link, Lucille), the three built worlds, a
+    // visit to chapter one, the realms (one playable, two in development), how the app and the game link,
+    // questions, and one action: join the test group (the App testing page with the Innerverse picked).
+    // Every picture is a capture from the current build. Media: MEDIA_BASE + "innerverse/" (mirrored in
+    // EscapeLLC/media/innerverse). A world without a capture shows its orb in the world's color.
 
     const src = (v: any) => (typeof v === "string" ? v : v?.src) || ""
+    const IV = MEDIA_BASE + "innerverse/"
 
-    interface Props { waitlistHref: string; santoriniImage: any; costaRicaImage: any; world1: any; world2: any; world3: any; world4: any; world5: any; world6: any }
+    interface Props { testHref: string; trailer: string; trailerSmall: string; poster: string; world1: any; world2: any; world3: any }
 
-    const REALMS = [
-        { name: "Enchanted Forest", body: "Sun-dappled ancient redwoods and whispering foliage for grounding.", g: "linear-gradient(180deg,#9BD5A8 0%,#2F7A52 38%,#0C2A1E 100%)", glow: "#7ED6A1" },
-        { name: "Ocean Depths", body: "Weightless bioluminescent currents that slow your breathing.", g: "linear-gradient(180deg,#5FB7E8 0%,#0D4B78 45%,#06213F 100%)", glow: "#4CF6F6" },
-        { name: "Cosmic Realm", body: "Float among starlight and soft nebulae for expansive calm.", g: "radial-gradient(120% 90% at 70% 20%,#5B3AA8,#1A1648 50%,#05081A)", glow: "#B9A3F0" },
-        { name: "Sacred Temple", body: "Mist-wrapped mountain courtyards and resonant singing bowls.", g: "linear-gradient(180deg,#F6D7A6 0%,#C98A4A 42%,#4A2A12 100%)", glow: "#F5C26B" },
-        { name: "Crystal Cavern", body: "Acoustic mineral chambers that echo harmonic frequencies.", g: "linear-gradient(160deg,#3D3190,#1F37A8 45%,#0B1230)", glow: "#9CC2FF" },
-        { name: "Mountain Summit", body: "Crisp alpine dawn above a sea of clouds to awaken focus.", g: "linear-gradient(180deg,#FFD8A8 0%,#F0A55A 30%,#C85A7A 60%,#2A2366 100%)", glow: "#FFE2BF" },
+    const WORLDS = [
+        { k: "World 1 · Root", name: "Fog of Disillusionment", key: "world1", tint: "#E5484D",
+          body: "Keep your feet. Breathe with the light. Wake three sleeping stones and the gate opens." },
+        { k: "World 2 · Sacral", name: "Verdant Sanctuary", key: "world2", tint: "#F2994A",
+          body: "Follow the light into the Soul Cave. Wake the frozen spring, untie the knot in the river, find the Weaver's loom and draw the bridge across." },
+        { k: "World 3 · Solar plexus", name: "Golden Sanctum", key: "world3", tint: "#F2C94C",
+          body: "The solar plexus world, next on the path after the Verdant Sanctuary." },
     ]
+
+    const SHOTS = [
+        { img: "ch1_breathing_stone.jpg", t: "The breathing stone", b: "Hold to breathe in, let go to breathe out. Five slow breaths wake it.", alt: "A glowing ring over a standing stone, with the words Breathe out" },
+        { img: "ch1_path_stone.jpg", t: "The path stone", b: "Follow the light from dot to dot through the fog.", alt: "Dots of light curving through fog beside a stone" },
+        { img: "ch1_lantern_stone.jpg", t: "The lantern stone", b: "Tap the side that glows, in time.", alt: "Two lanterns glowing on either side of a stone" },
+        { img: "ch1_gate.jpg", t: "The gate opens", b: "Three stones awake, and the way on appears.", alt: "A cave mouth filled with violet hexagons of light" },
+        { img: "ch1_journal.jpg", t: "One question for your journal", b: "A few words, or skip it. It stays with you.", alt: "A journal question shown over the scene" },
+        { img: "ch1_lotus_choice.jpg", t: "A choice Lucille remembers", b: "Walk with her or go on alone. The path remembers what you pick.", alt: "Two choices: walk with Lucille, or go on alone" },
+    ]
+
+    /** The trailer: the 720p file on phones, 1080p on wide screens. Nothing loads until it plays. */
+    function Trailer(p: { src: string; small: string; poster: string }) {
+        const [big, setBig] = React.useState(false)
+        React.useEffect(() => { try { setBig(window.matchMedia("(min-width: 900px)").matches) } catch {} }, [])
+        return (
+            <div className="esc-glass iv-film" id="trailer">
+                <video key={big ? "big" : "small"} controls playsInline preload="none" poster={p.poster}
+                       aria-label="Escape Innerverse trailer: one minute of gameplay from the current build">
+                    <source src={big ? p.src : p.small} type="video/mp4" />
+                </video>
+            </div>
+        )
+    }
+
+    function OrbFeature(p: { mood: MoodId; title: string; body: string; delay?: number }) {
+        return (
+            <Reveal delay={p.delay} className="esc-glass iv-feat">
+                <span className="iv-feat-orb" aria-hidden><Orb mood={p.mood} size={64} glow breathe /></span>
+                <h3 className="esc-d esc-h3">{p.title}</h3>
+                <p className="esc-p">{p.body}</p>
+            </Reveal>
+        )
+    }
 
     /**
      */
     function InnerversePage(p: Props) {
-        const reduce = useReducedMotion()
         return (
             <Page>
                 <style>{IV_CSS}</style>
@@ -3152,93 +3187,120 @@ const __InnerversePage = (() => {
                     <div aria-hidden className="iv-stars" />
                     <Backdrop top />
                     <div className="esc-wrap esc-stack esc-center esc-serene" style={{ alignItems: "center", gap: 20, textAlign: "center" }}>
-                        <motion.div>
-                            <Orb mood="calm" size="min(300px, 60vw)" live rings hero label="The Innerverse" />
-                        </motion.div>
-                        <span className="esc-soon">Coming soon</span>
-                        <h1 className="esc-d esc-h1">The Escape <span className="esc-gold">Innerverse</span></h1>
-                        <p className="esc-lede" style={{ margin: "0 auto" }}>The Innerverse is a 3D world inside Escape. Create your own avatar, explore calming worlds, play mini games and meet people from around the world, with Lucille as your guide.</p>
+                        <Orb mood="calm" size="min(150px, 34vw)" live rings hero label="The Innerverse" />
+                        <span className="esc-soon">Escape Innerverse · in testing</span>
+                        <h1 className="esc-d esc-h1"><span className="esc-sr">Escape Innerverse: </span>The same journey, <span className="esc-gold">as a game</span></h1>
+                        <p className="esc-lede" style={{ margin: "0 auto" }}>Escape's check-ins, breathing and reflection, turned into worlds you walk through. Your mood colors them. Lucille walks them with you.</p>
                         <div className="esc-row" style={{ gap: 12, justifyContent: "center" }}>
-                            <Button href={p.waitlistHref} arrow>Join the waitlist</Button>
-                            <Button href="#worlds" variant="ghost">Explore the worlds</Button>
+                            <Button href={p.testHref} arrow>Join the test group</Button>
+                            <Button href="#trailer" variant="ghost">Watch the trailer</Button>
                         </div>
+                    </div>
+                </section>
+
+                <section className="esc-sec iv-trailer">
+                    <div className="esc-wrap esc-stack" style={{ gap: 12 }}>
+                        <Trailer src={p.trailer} small={p.trailerSmall} poster={src(p.poster)} />
+                        <p className="esc-small" style={{ textAlign: "center" }}>One minute of real gameplay from the current build.</p>
                     </div>
                 </section>
 
                 <section className="esc-sec">
                     <div className="esc-wrap">
-                        <SectionHead center eyebrow="What it is" title="What you'll do in the Innerverse" lede="Three things you can count on when it opens." />
+                        <SectionHead center eyebrow="What it is" title="Play what you practice" lede="Three things no other game has, because they come from the app." />
                         <div className="esc-grid g3">
-                            <Feature icon="users" title="Create your own avatar" body="Design an avatar that looks and feels like you, then dress it with items you earn in the Marketplace." />
-                            <Feature icon="star" title="Play mini games" body="Short, calming mini games inside each world: breathing challenges, puzzles and quests." delay={0.05} />
-                            <Feature icon="globe" title="Meet people worldwide" body="Explore worlds together and connect with people from around the world who are building calmer habits too." delay={0.1} />
+                            <OrbFeature mood="energized" title="Practice, played" body="Wake a stone by breathing with it. Trace a path through the fog. Keep time with the lanterns. Each mini-game is one of the app's practices." />
+                            <OrbFeature mood="calm" title="Your mood colors the world" body="Check in on your phone and step inside. The light and the music follow how you are doing today." delay={0.05} />
+                            <OrbFeature mood="focused" title="Lucille walks with you" body="She speaks along the road and remembers what you choose. Walk with her or go on alone. Both are right." delay={0.1} />
                         </div>
                     </div>
                 </section>
 
                 <section className="esc-sec" id="worlds">
-                    <div className="esc-wrap">
-                        <SectionHead eyebrow="Featured destinations · coming soon" title="Real-world sanctuaries, reimagined in 3D" lede="Spatial, acoustic recreations of places that calm people all over the world." />
-                        <div className="esc-grid g2">
-                            <Postcard title="Coastal Horizon" place="Santorini, Greece" body="Whitewashed cliffs and blue domes over the Aegean, with the sea breathing below." img={src(p.santoriniImage)} g="linear-gradient(180deg,#9CC2FF 0%,#E6EAF4 38%,#3A5BD9 62%,#0E2C6E 100%)" />
-                            <Postcard title="Misty Rainforest" place="Cloudbridge, Costa Rica" body="Lush canopy and distant waterfalls. Unwind among the sounds of the cloud forest." img={src(p.costaRicaImage)} g="linear-gradient(180deg,#C9D1EE 0%,#5FA37A 34%,#1E5B3A 70%,#08160F 100%)" delay={0.08} />
-                        </div>
-                    </div>
-                </section>
-
-                <section className="esc-sec">
                     <Backdrop intensity={0.55} />
                     <div className="esc-wrap">
-                        <SectionHead center eyebrow="Six worlds · screenshots" title="See the worlds" lede="Captures from the build in progress. Each world supports a different part of your wellbeing, and each one has its own mini games." />
+                        <SectionHead eyebrow="The Spine" title="Seven worlds, one path. Three are built." lede="Each world sits on one energy center, from the ground up." />
                         <div className="esc-grid g3">
-                            {REALMS.map((r, i) => {
-                                const shot = src((p as any)[`world${i + 1}`])
+                            {WORLDS.map((w, i) => {
+                                const shot = src((p as any)[w.key])
                                 return (
-                                <Reveal key={r.name} delay={i * 0.05} className="esc-glass esc-lift iv-realm">
-                                    <div className="iv-art" style={{ background: shot ? `center/cover url(${shot})` : r.g }} role="img" aria-label={shot ? `${r.name} screenshot` : `${r.name}, illustrated`}>
-                                        {!shot && <><WorldScene index={i} glow={r.glow} /><em className="iv-ph iv-ph-soft">Concept art · in development</em></>}
-                                    </div>
-                                    <div className="esc-stack" style={{ gap: 8, padding: "20px 22px 24px" }}>
-                                        <div className="esc-row" style={{ justifyContent: "space-between", gap: 8 }}>
-                                            <h3 className="esc-d" style={{ fontSize: 22, margin: 0 }}>{r.name}</h3>
+                                    <Reveal key={w.name} delay={i * 0.05} className="esc-glass esc-lift iv-world">
+                                        <div className="iv-pic" style={shot ? undefined : { background: `radial-gradient(60% 80% at 50% 40%, ${w.tint}55, transparent 70%), #0a0f28` }}>
+                                            {shot
+                                                ? <img src={shot} alt={`${w.name}, a capture from the game`} loading="lazy" decoding="async" width={1600} height={900} />
+                                                : <Orb mood={null} tint={w.tint} size="34%" glow breathe label={w.name} />}
                                         </div>
-                                        <p className="esc-p" style={{ fontSize: 15 }}>{r.body}</p>
-                                    </div>
-                                </Reveal>
+                                        <div className="iv-in">
+                                            <span className="esc-over">{w.k}</span>
+                                            <h3 className="esc-d" style={{ fontSize: 22, margin: 0 }}>{w.name}</h3>
+                                            <p className="esc-p" style={{ fontSize: 15 }}>{w.body}</p>
+                                        </div>
+                                    </Reveal>
                                 )
                             })}
                         </div>
-                    </div>
-                </section>
-
-                <section className="esc-sec">
-                    <div className="esc-wrap iv-avatar">
-                        <div>
-                            <SectionHead eyebrow="Your digital self" title="Create your own avatar" lede="You build your avatar yourself, and it grows as you take care of yourself in Escape." />
-                            <div className="esc-stack" style={{ gap: 14 }}>
-                                {[["You design it", "Choose how your avatar looks, so it feels like you."], ["Yours to style", "Outfits, auras and details you redeem in the Marketplace."], ["It grows with you", "New looks open as your energy centers open."]].map(([t, b]) => (
-                                    <div key={t} className="esc-row" style={{ gap: 14, alignItems: "flex-start", flexWrap: "nowrap" }}>
-                                        <span className="esc-icon" style={{ width: 40, height: 40 }}><Icon name="check" size={18} /></span>
-                                        <span className="esc-stack"><strong style={{ fontWeight: 500 }}>{t}</strong><span className="esc-p" style={{ fontSize: 15 }}>{b}</span></span>
-                                    </div>
-                                ))}
+                        <div className="iv-spine">
+                            <Reveal className="esc-glass iv-spine-pic">
+                                <img src={IV + "ui_spine_worlds.jpg"} alt="The game's world map: seven worlds on one path, the first one complete" loading="lazy" decoding="async" width={1600} height={960} />
+                            </Reveal>
+                            <div className="esc-stack" style={{ gap: 10 }}>
+                                <h3 className="esc-d esc-h3">Four on the way</h3>
+                                <p className="esc-p">Heart, Throat, Third Eye and Crown follow. The map in the game shows where you are and what you have finished.</p>
                             </div>
                         </div>
-                        <Reveal className="esc-glass iv-preview" delay={0.1}>
-                            <div className="iv-aura" aria-hidden><span /><span /><span /></div>
-                            <div className="iv-avatar-orb"><Orb mood="calm" size="100%" live glow label="Avatar preview" /></div>
-                            <span className="esc-small" style={{ position: "absolute", left: 0, right: 0, bottom: 22, textAlign: "center" }}>Avatar preview · coming soon</span>
-                            <span className="esc-chip" style={{ position: "absolute", left: 18, top: 18 }}><span className="esc-dot" aria-hidden />Preview</span>
-                        </Reveal>
                     </div>
                 </section>
 
                 <section className="esc-sec">
                     <div className="esc-wrap">
-                        <SectionHead center eyebrow="Games, quests & people" title="More than a place to look at" lede="Every path inside the Innerverse adapts to how you feel." />
-                        <div className="esc-grid g2">
-                            <Feature icon="compass" title="Mini games & quests" body="Play short mini games and quests that open your next level: a breath at the summit, a puzzle by the sea." soon />
-                            <Feature icon="spark" title="Lucille, the navigator" body="Your companion becomes your guide, suggesting where to go based on how you're arriving." soon delay={0.08} />
+                        <SectionHead eyebrow="Inside chapter one" title="What a visit looks like" lede="From the first chapter, Fog of Disillusionment, as it plays today." />
+                        <div className="esc-grid g3">
+                            {SHOTS.map((s, i) => (
+                                <Reveal key={s.t} delay={i * 0.04} className="esc-glass iv-shot">
+                                    <img src={IV + s.img} alt={s.alt} loading="lazy" decoding="async" width={1600} height={900} />
+                                    <div className="iv-in" style={{ gap: 4 }}>
+                                        <strong style={{ fontWeight: 500 }}>{s.t}</strong>
+                                        <span className="esc-p" style={{ fontSize: 15 }}>{s.b}</span>
+                                    </div>
+                                </Reveal>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="esc-sec">
+                    <div className="esc-wrap">
+                        <SectionHead eyebrow="Realms" title="Quick rounds you can lose and laugh at" lede="Short games between the worlds. One is playable now, and two more are being built." />
+                        <div className="iv-realms">
+                            <Reveal className="esc-glass iv-realm-main">
+                                <img src={IV + "realm_lava_floor_stomp.jpg"} alt="A player on a floor of hexagon tiles over lava, one tile cracked open" loading="lazy" decoding="async" width={1600} height={900} />
+                                <div className="iv-in">
+                                    <span className="esc-over">Realm · arena</span>
+                                    <h3 className="esc-d" style={{ fontSize: 24, margin: 0 }}>Lava Floor Stomp</h3>
+                                    <p className="esc-p" style={{ fontSize: 15 }}>Every step cracks a tile. Three cracks and it drops. Last one standing wins. Three levels: First Steps, Double Stack and Power Up.</p>
+                                </div>
+                            </Reveal>
+                            <Reveal className="esc-glass iv-dev" delay={0.05}>
+                                <span className="esc-soon">In development</span>
+                                <h3 className="esc-d" style={{ fontSize: 22, margin: 0 }}>Obstacle course</h3>
+                                <p className="esc-p" style={{ fontSize: 15 }}>Run, jump and wobble through a course where falling is part of the fun.</p>
+                            </Reveal>
+                            <Reveal className="esc-glass iv-dev" delay={0.1}>
+                                <span className="esc-soon">In development</span>
+                                <h3 className="esc-d" style={{ fontSize: 22, margin: 0 }}>Waterslide race</h3>
+                                <p className="esc-p" style={{ fontSize: 15 }}>Race down a winding slide and try to beat your own best run.</p>
+                            </Reveal>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="esc-sec">
+                    <div className="esc-wrap">
+                        <SectionHead center eyebrow="One account" title="Your phone and the game stay in step" />
+                        <div className="esc-grid g3">
+                            <Feature icon="lock" title="Link once" body="The game shows a short code. Enter it in the Escape app and the game signs in. No password is typed into the game." />
+                            <Feature icon="orb" title="Everything carries over" body="Your mood, your progress and your Escape Coins move between the app and the game." delay={0.05} />
+                            <Feature icon="coin" title="Coins are earned" body="You earn Escape Coins by taking care of yourself, in the app and in the game. They are never sold." delay={0.1} />
                         </div>
                     </div>
                 </section>
@@ -3247,175 +3309,59 @@ const __InnerversePage = (() => {
                     <div className="esc-wrap">
                         <SectionHead center eyebrow="Questions" title="Innerverse, answered" />
                         <Faq items={[
-                            { q: "What is the Innerverse?", a: "A 3D world inside the Escape app. You explore calming worlds with your own avatar, play mini games, and meet other people, with Lucille as your guide." },
-                            { q: "Do I create my own avatar?", a: "Yes. You design your avatar yourself, and you can style it with outfits and auras you redeem in the Marketplace." },
-                            { q: "Are there mini games?", a: "Yes. Each world has short mini games and quests, like breathing challenges and puzzles." },
-                            { q: "Can I interact with people from around the world?", a: "Yes. You can explore worlds together and connect with people from around the world." },
-                            { q: "When does it open, and how do I get in?", a: "The Innerverse is in development. Join the waitlist and you'll be among the first let in." },
+                            { q: "What is the Innerverse?", a: "A game that goes with the Escape app. You walk through 3D worlds built around the same practices as the app (breathing, pacing and reflection) with Lucille beside you." },
+                            { q: "How does it connect to the app?", a: "You link the game to your Escape account once, with a short code. After that your mood, progress and Escape Coins carry over." },
+                            { q: "Who is Lucille?", a: "Lucille is an AI companion. She is not a therapist or a crisis service." },
+                            { q: "Who is it for?", a: "Escape and the Innerverse are for adults, 18 and over." },
+                            { q: "When can I play?", a: "The game is in testing now. Join the test group to play early." },
                         ]} />
                     </div>
                 </section>
 
-                <ClosingCta eyebrow="Coming soon · early waitlist" title={<>Join the <span className="esc-gold">wellness revolution</span></>} lede="Be first into the Innerverse when it opens." primary={{ label: "Join the waitlist", href: p.waitlistHref }} />
+                <ClosingCta eyebrow="In testing" title={<>Play it <span className="esc-gold">first</span></>} lede="The Innerverse is in testing. Join the test group and step inside early." primary={{ label: "Join the test group", href: p.testHref }} />
             </Page>
         )
     }
-
-    /**
-     * One drawn scene per world, so the cards read as places before the real renders arrive:
-     * forest (redwoods and light shafts), ocean (swells and bioluminescent motes), cosmic (nebula,
-     * ringed planet and stars), temple (mist bands and a courtyard roofline), cavern (crystal
-     * shards), summit (peaks above a cloud sea). Pure SVG, no images. Motion is a slow drift only,
-     * and none at all with Reduce Motion.
-     */
-    function WorldScene({ index, glow }: { index: number; glow: string }) {
-        const reduce = useReducedMotion()
-        const drift = reduce ? undefined : "iv-drift 14s ease-in-out infinite alternate"
-        const common = { width: "100%", height: "100%", position: "absolute" as const, inset: 0 }
-        const id = `ivw${index}`
-        const scenes: React.ReactNode[] = [
-            // 0 forest
-            <svg key="f" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" style={common} aria-hidden>
-                <defs><linearGradient id={`${id}a`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#B9F0CB" stopOpacity=".55" /><stop offset="1" stopColor="#B9F0CB" stopOpacity="0" /></linearGradient></defs>
-                <g style={{ animation: drift, transformOrigin: "50% 0" }}>
-                    <polygon points="120,0 160,0 230,200 150,200" fill={`url(#${id}a)`} />
-                    <polygon points="190,0 215,0 300,200 250,200" fill={`url(#${id}a)`} opacity=".6" />
-                </g>
-                {[[18, 150, 46], [64, 170, 60], [120, 160, 52], [182, 176, 64], [238, 158, 50], [292, 172, 58]].map(([x, y, h], k) => (
-                    <g key={k} fill="#061A10">
-                        <rect x={x - 4} y={y - h * 0.35} width="8" height={h * 0.35 + 40} />
-                        <polygon points={`${x - 26},${y} ${x},${y - h} ${x + 26},${y}`} />
-                        <polygon points={`${x - 20},${y - h * 0.3} ${x},${y - h * 1.15} ${x + 20},${y - h * 0.3}`} />
-                    </g>
-                ))}
-                <rect x="0" y="176" width="320" height="24" fill="#04120B" />
-                {[[70, 120], [150, 90], [210, 130], [260, 70], [40, 60]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="1.6" fill={glow} opacity=".8" />)}
-            </svg>,
-            // 1 ocean
-            <svg key="o" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" style={common} aria-hidden>
-                <g style={{ animation: drift }}>
-                    <path d="M-20,70 C40,50 80,90 140,70 S240,50 340,72 L340,210 L-20,210 Z" fill="#0A3F66" opacity=".9" />
-                    <path d="M-20,105 C50,85 90,125 160,105 S260,88 340,108 L340,210 L-20,210 Z" fill="#072C4A" />
-                    <path d="M-20,145 C60,125 110,165 180,145 S280,128 340,150 L340,210 L-20,210 Z" fill="#041A2E" />
-                </g>
-                {[[40, 160, 2.2], [92, 182, 1.4], [150, 170, 2.6], [205, 188, 1.6], [258, 166, 2], [300, 184, 1.2], [120, 130, 1.3], [230, 120, 1.1]].map(([x, y, r], k) => (
-                    <circle key={k} cx={x} cy={y} r={r} fill={glow} opacity=".85" />
-                ))}
-                <ellipse cx="160" cy="40" rx="120" ry="36" fill="#FFFFFF" opacity=".06" />
-            </svg>,
-            // 2 cosmic
-            <svg key="c" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" style={common} aria-hidden>
-                <defs><radialGradient id={`${id}n`} cx=".3" cy=".4" r=".7"><stop offset="0" stopColor="#B9A3F0" stopOpacity=".55" /><stop offset="1" stopColor="#B9A3F0" stopOpacity="0" /></radialGradient></defs>
-                <ellipse cx="110" cy="80" rx="150" ry="90" fill={`url(#${id}n)`} style={{ animation: drift }} />
-                <g transform="translate(226 112) rotate(-18)">
-                    <circle r="30" fill="#2A1F5E" />
-                    <circle r="30" fill="#8E7CD9" opacity=".35" />
-                    <ellipse rx="54" ry="10" fill="none" stroke="#E6EAF4" strokeOpacity=".55" strokeWidth="2" />
-                </g>
-                {[[20, 30], [60, 120], [95, 20], [140, 150], [170, 60], [200, 30], [260, 40], [300, 90], [280, 170], [40, 180], [120, 100], [240, 180]].map(([x, y], k) => (
-                    <circle key={k} cx={x} cy={y} r={k % 3 === 0 ? 1.8 : 1} fill="#FFFFFF" opacity={k % 2 ? ".9" : ".6"} />
-                ))}
-            </svg>,
-            // 3 temple
-            <svg key="t" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" style={common} aria-hidden>
-                <circle cx="250" cy="52" r="26" fill="#F5C26B" opacity=".75" />
-                <g fill="#2A1507">
-                    <path d="M0,200 L0,150 C40,140 60,120 100,124 C140,128 150,100 200,106 C250,112 280,96 320,104 L320,200 Z" />
-                    <rect x="118" y="96" width="84" height="60" />
-                    <path d="M100,98 C130,78 190,78 220,98 L205,96 C185,84 135,84 115,96 Z" />
-                    <path d="M108,112 L212,112 L202,100 L118,100 Z" />
-                    <rect x="140" y="120" width="8" height="36" fill="#3B2414" /><rect x="172" y="120" width="8" height="36" fill="#3B2414" />
-                </g>
-                <g style={{ animation: drift }}>
-                    {[[0, 140, 180], [120, 162, 220], [60, 184, 300]].map(([x, y, w], k) => <rect key={k} x={x} y={y} width={w} height="10" rx="5" fill="#E6EAF4" opacity={0.16 - k * 0.03} />)}
-                </g>
-            </svg>,
-            // 4 cavern
-            <svg key="k" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" style={common} aria-hidden>
-                <defs><linearGradient id={`${id}c`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9CC2FF" /><stop offset="1" stopColor="#3D3190" /></linearGradient></defs>
-                <rect x="0" y="0" width="320" height="200" fill="#0B1230" opacity=".35" />
-                {[[30, 200, 70, 26], [80, 200, 130, 36], [140, 200, 90, 22], [200, 200, 150, 40], [262, 200, 100, 28]].map(([x, y, h, w], k) => (
-                    <polygon key={k} points={`${x - w / 2},${y} ${x},${y - h} ${x + w / 2},${y}`} fill={`url(#${id}c)`} opacity={0.85 - k * 0.08} />
-                ))}
-                {[[60, 0, 60, 24], [170, 0, 90, 30], [250, 0, 50, 20]].map(([x, y, h, w], k) => (
-                    <polygon key={k} points={`${x - w / 2},${y} ${x},${y + h} ${x + w / 2},${y}`} fill={`url(#${id}c)`} opacity=".55" />
-                ))}
-                <g style={{ animation: drift }}>{[[110, 120], [200, 90], [60, 70], [270, 130]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="2" fill={glow} opacity=".9" />)}</g>
-            </svg>,
-            // 5 summit
-            <svg key="s" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" style={common} aria-hidden>
-                <circle cx="92" cy="74" r="34" fill="#FFE2BF" opacity=".9" />
-                <g fill="#2A2366">
-                    <polygon points="0,200 70,90 120,150 160,80 215,140 250,96 320,200" />
-                    <polygon points="40,200 120,110 180,200" opacity=".8" />
-                </g>
-                <polygon points="150,96 160,80 170,96" fill="#E6EAF4" opacity=".9" />
-                <g style={{ animation: drift }}>
-                    {[[0, 160, 150, 26], [120, 150, 220, 30], [220, 168, 140, 22]].map(([x, y, w, h], k) => <ellipse key={k} cx={x + w / 2} cy={y} rx={w / 2} ry={h / 2} fill="#F3EEF9" opacity={0.9 - k * 0.15} />)}
-                    <rect x="0" y="166" width="320" height="40" fill="#F3EEF9" opacity=".8" />
-                </g>
-            </svg>,
-        ]
-        return <>{scenes[index % scenes.length]}</>
-    }
-
-    function Postcard(p: { title: string; place: string; body: string; img: string; g: string; delay?: number }) {
-        return (
-            <Reveal delay={p.delay} className="esc-glass esc-lift iv-card">
-                <div className="iv-scene" style={{ background: p.img ? `center/cover url(${p.img})` : p.g }} aria-hidden>
-                    {!p.img && <><span className="iv-sun" /><span className="iv-hill a" /><span className="iv-hill b" /></>}
-                    <span className="esc-soon" style={{ position: "absolute", left: 18, top: 18, background: "rgba(11,18,48,.55)", color: "#F5C26B" }}>Coming soon</span>
-                </div>
-                <div className="esc-stack" style={{ gap: 6, padding: "22px 24px 26px" }}>
-                    <span className="esc-over">{p.place}</span>
-                    <h3 className="esc-d esc-h3">{p.title}</h3>
-                    <p className="esc-p">{p.body}</p>
-                </div>
-            </Reveal>
-        )
-    }
-
     const IV_CSS = `
-    .esc-sec.iv-hero{padding-top:clamp(130px,13cqi,180px)}
-    .iv-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 64%,#fff,transparent),radial-gradient(1px 1px at 88% 48%,#fff,transparent),radial-gradient(1px 1px at 22% 82%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 34%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),radial-gradient(1px 1px at 94% 86%,#fff,transparent)}
+    .esc-sec.iv-hero{padding-top:clamp(120px,12cqi,170px)}
+    .esc-sec.iv-trailer{padding-top:0}
+    .iv-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 64%,#fff,transparent),radial-gradient(1px 1px at 86% 48%,#fff,transparent),radial-gradient(1px 1px at 24% 82%,#fff,transparent);pointer-events:none}
     [data-esc-tone="light"] .iv-stars{display:none}
-    .iv-card,.iv-realm{border-radius:28px;overflow:hidden;padding:0}
-    .iv-scene{position:relative;aspect-ratio:16/9;overflow:hidden}
-    .iv-sun{position:absolute;width:22%;aspect-ratio:1;border-radius:50%;left:62%;top:18%;background:radial-gradient(closest-side,#FFF6E6,rgba(255,246,230,0))}
-    .iv-hill{position:absolute;left:-10%;right:-10%;border-radius:50% 50% 0 0}
-    .iv-hill.a{bottom:-30%;height:60%;background:rgba(11,18,48,.35)}
-    .iv-hill.b{bottom:-44%;height:66%;left:20%;background:rgba(11,18,48,.55)}
-    .iv-art{position:relative;height:150px;overflow:hidden}
-    .iv-art{aspect-ratio:16/10;height:auto}
-    .iv-art span{position:absolute;width:60%;aspect-ratio:1;left:20%;top:10%;opacity:.55;filter:blur(8px)}
-    @keyframes iv-drift{from{transform:translate3d(-6px,0,0)}to{transform:translate3d(6px,2px,0)}}
-    .iv-ph{position:absolute;left:50%;top:50%;translate:-50% -50%;display:inline-flex;gap:8px;align-items:center;font-style:normal;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(11,18,48,.6);color:#E6EAF4;border:1px dashed rgba(230,234,244,.45);white-space:nowrap}
-    .iv-ph-soft{left:14px;top:auto;bottom:12px;translate:0 0;border-style:solid;border-color:rgba(230,234,244,.22);background:rgba(11,18,48,.55);font-size:12px}
-    .iv-avatar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4cqi,64px);align-items:center}
-    .iv-preview{position:relative;border-radius:36px;aspect-ratio:4/5;overflow:hidden;background:radial-gradient(80% 60% at 50% 35%,color-mix(in oklab,var(--esc-accent) 30%,transparent),transparent),linear-gradient(160deg,var(--esc-glass1),var(--esc-glass2))}
-    .iv-avatar-orb{position:absolute;left:50%;top:46%;width:46%;translate:-50% -50%}
-    .iv-aura span{position:absolute;left:50%;top:46%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;border:1px solid color-mix(in oklab,var(--esc-accent) 45%,transparent);animation:esc-breathe 6s var(--esc-ease) infinite}
-    .iv-aura span:nth-child(1){width:62%}.iv-aura span:nth-child(2){width:80%;opacity:.6;animation-delay:.8s}.iv-aura span:nth-child(3){width:98%;opacity:.3;animation-delay:1.6s}
-    @container (max-width:900px){.iv-avatar{grid-template-columns:minmax(0,1fr)}}
+    .iv-film{border-radius:28px;overflow:hidden;padding:0;width:100%;max-width:1040px;margin:0 auto;border:1px solid color-mix(in oklab,var(--esc-accent) 40%,transparent)}
+    .iv-film video{display:block;width:100%;aspect-ratio:16/9;background:#05081A}
+    .iv-feat{border-radius:24px;padding:24px;display:grid;gap:10px;align-content:start}
+    .iv-feat-orb{display:block;width:64px;height:64px}
+    .iv-world,.iv-shot,.iv-realm-main{border-radius:28px;overflow:hidden;padding:0;display:grid;align-content:start}
+    .iv-pic{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+    .iv-pic img,.iv-shot img,.iv-realm-main img,.iv-spine-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+    .iv-in{display:grid;gap:8px;padding:20px 22px 24px}
+    .iv-spine{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3cqi,44px);align-items:center;margin-top:clamp(22px,3cqi,40px)}
+    .iv-spine-pic{border-radius:24px;overflow:hidden;padding:0}
+    .iv-spine-pic img{aspect-ratio:5/3}
+    .iv-realms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+    .iv-realm-main{grid-row:span 2}
+    .iv-dev{border-radius:24px;padding:22px 22px 24px;display:grid;gap:10px;align-content:start;justify-items:start}
+    @container (max-width:900px){.iv-spine,.iv-realms{grid-template-columns:minmax(0,1fr)}.iv-realm-main{grid-row:auto}}
     `
 
     InnerversePage.defaultProps = {
-        waitlistHref: ROUTES.beta, santoriniImage: "", costaRicaImage: "",
-        // Captures from the Unreal build (Oct 29): forest, temple and cavern. Replace from Framer any time.
-        world1: MEDIA_BASE + "innerverse/world_forest.jpg", world2: "", world3: "",
-        world4: MEDIA_BASE + "innerverse/world_temple.jpg",
-        world5: MEDIA_BASE + "innerverse/world_cavern.jpg", world6: "",
+        testHref: ROUTES.beta + "?for=innerverse",
+        trailer: IV + "innerverse_trailer_1080.mp4",
+        trailerSmall: IV + "innerverse_trailer_720.mp4",
+        poster: IV + "innerverse_trailer_poster.jpg",
+        // Captures from the current build (Nov 2026). Replace from Framer any time.
+        world1: IV + "ch1_fog.jpg",
+        world2: IV + "w2_bridge.jpg",
+        world3: "",
     }
     addPropertyControls(InnerversePage, {
-        waitlistHref: { type: ControlType.Link, title: "Waitlist link" },
-        santoriniImage: { type: ControlType.Image, title: "Santorini image" },
-        costaRicaImage: { type: ControlType.Image, title: "Costa Rica image" },
-        world1: { type: ControlType.Image, title: "Forest shot" },
-        world2: { type: ControlType.Image, title: "Ocean shot" },
-        world3: { type: ControlType.Image, title: "Cosmic shot" },
-        world4: { type: ControlType.Image, title: "Temple shot" },
-        world5: { type: ControlType.Image, title: "Cavern shot" },
-        world6: { type: ControlType.Image, title: "Summit shot" },
+        testHref: { type: ControlType.Link, title: "Test group link" },
+        trailer: { type: ControlType.String, title: "Trailer (1080p)" },
+        trailerSmall: { type: ControlType.String, title: "Trailer (720p)" },
+        poster: { type: ControlType.Image, title: "Trailer poster" },
+        world1: { type: ControlType.Image, title: "World 1 shot" },
+        world2: { type: ControlType.Image, title: "World 2 shot" },
+        world3: { type: ControlType.Image, title: "World 3 shot" },
     })
     return { default: InnerversePage }
 })()
@@ -3449,6 +3395,13 @@ const __BetaPage = (() => {
         const s = useEscape()
         const applyRef = React.useRef<HTMLDivElement>(null)
         const toApply = () => applyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+        // From the Innerverse page (or a link to #apply): straight to the application, which says so.
+        const [iv, setIv] = React.useState(false)
+        React.useEffect(() => {
+            const w = wantsInnerverse()
+            setIv(w)
+            if (w || (isBrowser && window.location.hash === "#apply")) { const t = setTimeout(toApply, 400); return () => clearTimeout(t) }
+        }, [])
         return (
             <Page>
                 <style>{BE_CSS}</style>
@@ -3500,7 +3453,7 @@ const __BetaPage = (() => {
                 <section className="esc-sec" id="apply">
                     <Backdrop intensity={0.55} />
                     <div className="esc-wrap" ref={applyRef} style={{ scrollMarginTop: 100 }}>
-                        <SectionHead center eyebrow="Apply" title="Apply for beta access" lede="Four quick steps. We read every application." />
+                        <SectionHead center eyebrow="Apply" title="Apply for beta access" lede={iv ? "You're joining the test group for the Escape app and the Innerverse game. Four quick steps." : "Four quick steps. We read every application."} />
                         <ApplyFlow {...p} />
                     </div>
                 </section>
@@ -3579,11 +3532,18 @@ const __BetaPage = (() => {
     // ───────────────────────── the application ─────────────────────────
 
     const GOALS: { id: string; label: string }[] = [
+        { id: "innerverse", label: "Play the Innerverse" },
         { id: "focus", label: "Find focus" }, { id: "slow_down", label: "Slow down" }, { id: "sleep", label: "Sleep better" },
         { id: "lighter", label: "Feel lighter" }, { id: "move", label: "Move my body" }, { id: "kind", label: "Be kind to myself" }, { id: "explore", label: "Just explore" },
     ]
     const SOURCES = ["TikTok", "Instagram", "A friend", "Discord", "LinkedIn", "Other"]
     const STEPS = ["You", "Your phone", "What you'd love", "Stay in touch"]
+
+    /** The Innerverse page sends visitors here as /app-testing?for=innerverse. */
+    function wantsInnerverse() {
+        if (!isBrowser) return false
+        try { return /(^|[?&])for=innerverse(&|$)/.test(window.location.search.replace(/^\?/, "")) } catch { return false }
+    }
 
     interface Form { name: string; email: string; age: boolean; device: "" | "iphone" | "android" | "both"; deviceModel: string; goals: string[]; source: string; discord: boolean; maze: boolean; consent: boolean }
     const EMPTY: Form = { name: "", email: "", age: false, device: "", deviceModel: "", goals: [], source: "", discord: true, maze: false, consent: false }
@@ -3602,6 +3562,8 @@ const __BetaPage = (() => {
         const first = React.useRef(true)
 
         React.useEffect(() => { try { const d = sessionStorage.getItem(DRAFT); if (d) setF({ ...EMPTY, ...JSON.parse(d) }) } catch {} }, [])
+        // Came from the Innerverse page ("Join the test group"): the Innerverse is already picked.
+        React.useEffect(() => { if (wantsInnerverse()) setF((x) => (x.goals.includes("innerverse") ? x : { ...x, goals: ["innerverse", ...x.goals] })) }, [])
         React.useEffect(() => { try { sessionStorage.setItem(DRAFT, JSON.stringify(f)) } catch {} }, [f])
         React.useEffect(() => { if (first.current) { first.current = false; return } headRef.current?.focus() }, [step, done])
 
@@ -3625,7 +3587,7 @@ const __BetaPage = (() => {
             setBusy(true); setFailed(false)
             const res = await postPublic("/v1/public/beta-apply", {
                 name: f.name.trim(), email: f.email.trim(), device: f.device, deviceModel: f.deviceModel.trim() || undefined,
-                goals: f.goals, source: f.source || undefined, discord: f.discord, maze: f.maze, mood: s.mood || undefined,
+                goals: f.goals.slice(0, 7), source: f.source || undefined, discord: f.discord, maze: f.maze, mood: s.mood || undefined,
                 ageConfirmed: f.age, consent: f.consent,
             })
             setBusy(false)

@@ -150,6 +150,21 @@ The site is drawn by JavaScript, so on its own the published HTML has no text. `
 
 State on Nov 12 before the change: only `/` ran the new site; `/lucille-ai`, `/community`, `/pricing`, `/innerverse`, `/beta-test`, `/demo-app` and `/privacy-policy` still served the old native Framer pages, and `/terms`, `/safety`, `/delete-account`, `/cookie-policy` and `/consumer-health-data` returned Framer's 404.
 
+## Bundle of Nov 28: the Innerverse page
+
+`media/site/escape-site.js` (278,512 bytes) is built from `EscapeSite.tsx` and replaces the Nov 13 bundle once uploaded. What changed:
+
+- **Innerverse page, rebuilt from the game as it is:** the orb and "The same journey, as a game", with **Join the test group** and **Watch the trailer**; the one-minute trailer (720p on phones, 1080p from 900 px wide, loaded only when played); "Play what you practice"; the three worlds (World 1 Fog of Disillusionment, World 2 Verdant Sanctuary, World 3 Golden Sanctum); the path of worlds and "Four on the way"; stills from chapter one; the realms (Lava Floor Stomp, with Obstacle course and Waterslide race marked "In development"); one account across the app and the game; questions; "Play it first". Every picture is a capture from the current build.
+- **World shots are Framer controls.** World 3 shows its orb until there is a capture: drop a Golden Sanctum screenshot into the component's **World 3 shot** control in Framer, no rebuild needed. The World 3 line is in `EscapeSite.tsx` (search "Golden Sanctum").
+- **Join the test group:** every Innerverse button goes to `/app-testing?for=innerverse`. That page then scrolls to the sign-up form with **Play the Innerverse** already ticked, and its intro says the visitor is joining the test group for the app and the game. The form now sends at most 7 goals (the server's limit).
+- **Elsewhere on the site:** "soon" is gone from the Innerverse in the nav and footer; the home page card, the quick-page card and the tired-mood suggestion now describe the game in testing.
+- `EscapeSite.loader.tsx` and the lite version were regenerated with `geo/regen.sh` (496 checks, the SSR test and the browser test pass). Paste the full loader into Framer and publish so crawlers read the new page.
+
+Upload (Cloud Shell): upload the 16 new files in `media/innerverse/` (the trailer in 1080p and 720p, its poster, eight chapter-one stills, the arena still, three UI stills and `w2_bridge.jpg`) into a folder `~/innerverse`, and `media/site/escape-site.js` as `~/escape-site.js` (check `ls -l ~/escape-site.js` shows 278512), then
+`gcloud storage cp ~/innerverse/* gs://escape-self-care-505618-escape-media/web/innerverse/ --cache-control="public,max-age=31536000"`
+`gcloud storage cp ~/escape-site.js gs://escape-self-care-505618-escape-media/web/site/escape-site.js --cache-control="public,max-age=300"`
+To go back to the Nov 13 build: `git show 5ceace7:media/site/escape-site.js > escape-site-prev.js`.
+
 ## Bundle of Nov 13
 
 `media/site/escape-site.js` (283,047 bytes) is built from `EscapeSite.tsx` and replaces the Nov 12 bundle once uploaded. What changed:
