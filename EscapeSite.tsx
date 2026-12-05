@@ -3143,7 +3143,7 @@ const __InnerversePage = (() => {
         { k: "World 2 · Sacral", name: "Verdant Sanctuary", key: "world2", tint: "#F2994A",
           body: "Follow the light into the Soul Cave. Wake the frozen spring, untie the knot in the river, find the Weaver's loom and draw the bridge across." },
         { k: "World 3 · Solar plexus", name: "Golden Sanctum", key: "world3", tint: "#F2C94C",
-          body: "The solar plexus world, next on the path after the Verdant Sanctuary." },
+          body: "Climb the golden gorge. Bring the water back to the dry basin, keep time on the sun-steps, hold steady on the beam and knock at the sun gate." },
     ]
 
     const SHOTS = [
@@ -3355,10 +3355,10 @@ const __InnerversePage = (() => {
         trailer: IV + "innerverse_trailer_1080.mp4?v=2",
         trailerSmall: IV + "innerverse_trailer_720.mp4?v=2",
         poster: IV + "innerverse_trailer_poster.jpg",
-        // Captures from the current build (Nov 2026). Replace from Framer any time.
+        // Captures from the current build (Nov 2026; World 3 from the Unreal build of Dec 4). Replace from Framer any time.
         world1: IV + "ch1_fog.jpg",
         world2: IV + "w2_bridge.jpg",
-        world3: "",
+        world3: IV + "w3_sanctum.jpg",
     }
     addPropertyControls(InnerversePage, {
         testHref: { type: ControlType.Link, title: "Test group link" },

@@ -150,6 +150,22 @@ The site is drawn by JavaScript, so on its own the published HTML has no text. `
 
 State on Nov 12 before the change: only `/` ran the new site; `/lucille-ai`, `/community`, `/pricing`, `/innerverse`, `/beta-test`, `/demo-app` and `/privacy-policy` still served the old native Framer pages, and `/terms`, `/safety`, `/delete-account`, `/cookie-policy` and `/consumer-health-data` returned Framer's 404.
 
+## Bundle of Dec 4: World 3 on the Innerverse page
+
+`media/site/escape-site.js` (278,759 bytes) is built from `EscapeSite.tsx` and replaces the live bundle (278,671 bytes, in the bucket since Nov 28, 11:59 PM). What changed, on the Innerverse page only:
+
+- **World 3, Golden Sanctum,** shows a capture from the Unreal build (`media/innerverse/w3_sanctum.jpg`, 1600 x 900) instead of its orb, and a line from what the chapter plays: "Climb the golden gorge. Bring the water back to the dry basin, keep time on the sun-steps, hold steady on the beam and knock at the sun gate."
+- "Seven worlds, one path. Three are built." stays as it is: World 3 is in the game build (Diversion dv.commit.121, Dec 3).
+- The Nov 29 bundle in `Documents/ClaudeUE/polish/site_nov29` ("Two are open, the third is being built") was never uploaded and is now out of date. Don't upload it.
+- Spare World 3 captures for later: `w3_falls.jpg`, `w3_vista.jpg`, `w3_river.jpg` (same size).
+- The loader (`EscapeSite.loader.tsx` and the lite one) carries the new World 3 line for crawlers. `geo/regen.sh` passed (server render of every page, unpacking, the browser with JavaScript on, off and with the bundle blocked). `geo/test/w3card.cjs` checks the World 3 card at 1280 and 390 px: the capture loads, the new line shows, no sideways scroll.
+
+Upload (Cloud Shell), the pictures first and then the bundle: upload the four `media/innerverse/w3_*.jpg` files and `media/site/escape-site.js` (as `~/escape-site.js`; check `ls -l ~/escape-site.js` shows 278759), then
+`gcloud storage cp ~/w3_sanctum.jpg ~/w3_falls.jpg ~/w3_vista.jpg ~/w3_river.jpg gs://escape-self-care-505618-escape-media/web/innerverse/ --cache-control="public,max-age=31536000"`
+`gcloud storage cp ~/escape-site.js gs://escape-self-care-505618-escape-media/web/site/escape-site.js --cache-control="public,max-age=300"`
+Then paste `EscapeSite.loader.tsx` into the `EscapeSite` code file in Framer and publish (it only changes the text crawlers read; visitors get the new bundle within the hour either way). Leave the **World 3 shot** control in Framer empty: a picture dropped there wins over the bundle's default.
+To go back to the Nov 28 build: `git show HEAD:media/site/escape-site.js > escape-site-prev.js`.
+
 ## Trailer update of Nov 28 (evening)
 
 The trailer's mood check-in now reads "color" (US spelling; the shot was taken again from the game after the fix). Same file names, new contents: `media/innerverse/innerverse_trailer_1080.mp4` (17,115,514 bytes) and `media/innerverse/innerverse_trailer_720.mp4` (7,437,173 bytes).
