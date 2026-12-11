@@ -17,5 +17,5 @@ else { code = code.replace(/export default function (\w+)/, (m,n)=>{ globalThis.
 if (/\bexport\b/.test(code.replace(/["'`][^"'`]*["'`]/g,''))) console.warn('export keyword still present?')
 const wrapped = `window.__escapeSiteFactory=function(React,Framer,Motion,JSX){${code}\n};`
 const min = (await esbuild.transform(wrapped, {minify:true, target:'es2019'})).code
-fs.writeFileSync('escape-site.js', '/* Escape website bundle. Built from EscapeLLC/code/*.tsx. Loaded by EscapeSite.tsx in Framer. */\n' + min)
+fs.writeFileSync('escape-site.js', '/* Escape website bundle. Built from EscapeLLC/EscapeSite.tsx. Loaded by the EscapeSite loader in Framer. */\n' + min)
 console.log('ok', min.length)

@@ -8,7 +8,6 @@ node build.mjs extract_src.tsx && mv escape-site.js extract_bundle.js
 node smoke.cjs extract_bundle.js
 node extract.cjs
 node make_loader.cjs
-node make_loader.cjs --lite
 cd test
 node build_test.mjs EscapeSite.loader.tsx
 node unit.cjs

@@ -6,9 +6,9 @@ links. Framer pre-renders it into the HTML, so search engines and AI crawlers th
 can read each page. Visitors see the navy loading screen and then the site, as before.
 
 - `EscapeSite.loader.tsx`: the file to paste into Framer (about 39 KB, all 13 pages).
-- `EscapeSite.loader.lite.tsx`: the same with the legal pages cut to title and summary (about 27 KB).
-  Use it only if Framer refuses to save the full file.
-- `EscapeSite.loader.v1.tsx`: the loader that was live before November 12, 2026.
+- `node make_loader.cjs --lite` (after `regen.sh`) makes `EscapeSite.loader.lite.tsx`: the same with the
+  legal pages cut to title and summary (about 27 KB). Use it only if Framer refuses to save the full file.
+  `regen.sh` no longer builds it.
 
 ## When the wording of the site changes
 

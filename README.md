@@ -60,13 +60,13 @@ Pages are hash links (`/#/home`, `/#/lucille-ai`, `/#/app-testing` …). On the 
 
 ## One-file install: `EscapeSite.loader.tsx` + the hosted bundle
 
-Framer would not save the full site as one code file (350 KB; its save call fails with "No save id found"). The working setup is a 3.6 KB loader in Framer and the site itself served from the media bucket, exactly like the orb loops and the demo audio:
+Framer would not save the full site as one code file (350 KB; its save call fails with "No save id found"). The working setup is a loader in Framer (about 39 KB, most of it the page text for crawlers) and the site itself served from the media bucket, exactly like the orb loops and the demo audio:
 
 1. `media/site/escape-site.js` goes up with the rest of `media/` (step 1 above, the one `gcloud storage cp` line). The loader expects it at `web/site/escape-site.js` in the bucket.
 2. In Framer, one code file named `EscapeSite` with the contents of `EscapeSite.loader.tsx`. Drop the component on every page (Width Fill, Height Fit; 100vh on `/`), set **Show page**, publish.
-3. To change the site later: edit `code/*.tsx`, rebuild `escape-site.js`, re-upload it. The Framer file never changes. The loader adds an hourly cache-busting query so a re-upload shows within the hour (or bump the Bundle URL in the panel to see it at once).
+3. To change the site later: edit `EscapeSite.tsx` (the bundle is built from it), rebuild `escape-site.js`, re-upload it. The Framer file only changes when the wording of a page changes (see "Page text" below). The loader adds an hourly cache-busting query so a re-upload shows within the hour (or bump the Bundle URL in the panel to see it at once).
 
-`EscapeSite.tsx` (the full single file) and `EscapeSite.compact.tsx` are kept for reference only.
+`EscapeSite.tsx` is the source the bundle is built from: edit it, not the loader. On Dec 11, 2026 the live Framer code file was checked against this repo: it is `EscapeSite.loader.tsx` (Framer reformats it on save). The older variants (`EscapeSite.compact.tsx`, `EscapeSite.loader.lite.tsx`, `EscapeSite.loader.v1.tsx` and `code/EscapeSite.tsx`) were removed then. They are still in git history.
 
 ## Round 2 (Oct 29): Ben's and Noah's notes, where each one lives
 
@@ -142,8 +142,7 @@ Pricing shows the **Free Preview**: $0 now, with the later prices struck through
 The site is drawn by JavaScript, so on its own the published HTML has no text. `EscapeSite.loader.tsx` now carries the text of every page (headings, paragraphs, lists and links). Framer pre-renders it into the HTML, so crawlers that do not run JavaScript can read each page. Visitors see the navy loading screen and then the site, as before. If the bundle fails to load, the text version shows instead of an error.
 
 - `EscapeSite.loader.tsx`: paste into the `EscapeSite` code file in Framer (about 39 KB).
-- `EscapeSite.loader.lite.tsx`: smaller version (about 27 KB) with the legal pages cut to title and summary. Use it only if Framer refuses to save the full file.
-- `EscapeSite.loader.v1.tsx`: the loader that was live before this change.
+- If Framer ever refuses to save the full loader, `node make_loader.cjs --lite` in `geo/` makes a smaller one (about 27 KB) with the legal pages cut to title and summary.
 - `geo/`: the scripts that build the text from the site source and test the loader. See `geo/README.md`. Re-run them and paste the loader again when the wording of the site changes.
 
 **Every address needs the component.** Put `EscapeSite` on each Framer page and set **Show page**: `/` Home, `/lucille-ai` Lucille AI, `/community` Marketplace, `/pricing` Pricing, `/innerverse` Innerverse, `/beta-test` App testing, `/demo-app` App demo, `/privacy-policy` Privacy, `/terms` Terms, `/safety` Safety, `/delete-account` Delete account, `/consumer-health-data` Health data, `/cookie-policy` Cookies. In the browser the address decides the page, so `/community` opens Marketplace even if the setting was left on Home, and only the home page opens with the orb gate.
