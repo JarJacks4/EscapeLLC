@@ -68,6 +68,8 @@ Framer would not save the full site as one code file (350 KB; its save call fail
 
 `EscapeSite.tsx` (the full single file) and `EscapeSite.compact.tsx` are kept for reference only.
 
+**Since Dec 11 the bundle is a file in the Framer project, not in the bucket.** To update it, follow "Bundle of Dec 11" below.
+
 ## Round 2 (Oct 29): Ben's and Noah's notes, where each one lives
 
 - **Meta Pixel (Noah).** Do **not** paste the `<head>` snippet into Framer's Site Settings. The same pixel (`1685481716363748`) is loaded by `EscapeKit` after the visitor accepts the consent bar, which is what the Cookie Policy promises; pasting it in the head as well would double-count PageViews and fire before consent. Events already wired: `PageView` (on consent), `Lead` when the beta form is submitted, `Contact` on every Discord button, `IndiegogoClick` (custom) on every Indiegogo button (home hero, beta hero, beta card, footer). They show up in Events Manager under those names.
@@ -149,6 +151,51 @@ The site is drawn by JavaScript, so on its own the published HTML has no text. `
 **Every address needs the component.** Put `EscapeSite` on each Framer page and set **Show page**: `/` Home, `/lucille-ai` Lucille AI, `/community` Marketplace, `/pricing` Pricing, `/innerverse` Innerverse, `/beta-test` App testing, `/demo-app` App demo, `/privacy-policy` Privacy, `/terms` Terms, `/safety` Safety, `/delete-account` Delete account, `/consumer-health-data` Health data, `/cookie-policy` Cookies. In the browser the address decides the page, so `/community` opens Marketplace even if the setting was left on Home, and only the home page opens with the orb gate.
 
 State on Nov 12 before the change: only `/` ran the new site; `/lucille-ai`, `/community`, `/pricing`, `/innerverse`, `/beta-test`, `/demo-app` and `/privacy-policy` still served the old native Framer pages, and `/terms`, `/safety`, `/delete-account`, `/cookie-policy` and `/consumer-health-data` returned Framer's 404.
+
+## Bundle of Dec 11: four realms, Answers pages, SEO and GEO
+
+Already live on escapeapp.ai (Framer, published Dec 11, 7:40 AM UTC). There is nothing to upload from Cloud Shell this time: the bundle and the new pictures are hosted in the Framer project. Staging is off in this Framer project, so **Publish** goes straight to the live site.
+
+**What changed in `EscapeSite.tsx`** (built as `media/site/escape-site.js`, 279,679 bytes):
+
+- **Realms, Innerverse page:** four cards, each with a capture from the game and a line on how it plays: Lava Floor Stomp, Tidal Flow, Sunline Circuit and Splash Gauntlet (a working title). The lede says all four are in testing against computer players and that online play with friends is planned. The "Obstacle course" and "Waterslide race" cards are gone. New pictures: `media/innerverse/realm_tidal_flow.jpg`, `realm_sunline_circuit.jpg` and `realm_splash_gauntlet.jpg` (1280 x 720). The Sunline picture is the results screen; swap in a race shot when there is one.
+- **How the app and the game link, Innerverse page:** "Everything carries over" now says what the link does today: the app's mood check-in sets the game's mood and colors, and earning Escape Coins in the game is coming next. The FAQ answer says the same, and a new FAQ question names the four realms.
+- **Where pictures load from:** the three new realm pictures and World 3's `w3_sanctum.jpg` load from the Framer project (framerusercontent.com; the World 3 file is byte for byte the one in `media/innerverse/`). Lava Floor Stomp, the trailer and the other Innerverse media still load from the bucket.
+- **Footer:** the Product column links **Answers** (`/answers`).
+
+**Where the bundle lives now:** https://framerusercontent.com/assets/RLk8azuIBWpg2tJCRJ2l7L0AAk.js, a file uploaded to the Framer project (byte for byte `media/site/escape-site.js`). Framer gives every upload a new address and lets browsers keep it for good, so a new build is a new upload, never an overwrite. `geo/loader.template.tsx` and both loaders point `BUNDLE` there, and the full loader is pasted into the code file `EscapeWebsite.tsx` in Framer (the EscapeSite component). The EscapeSite on each of the 13 site pages also has its **Bundle URL** control set to that address, because a value set in the panel wins over the loader's default. The bucket's `web/site/escape-site.js` is no longer read.
+
+The next time the site source changes:
+
+1. Build `escape-site.js` and upload it to the Framer project through Framer's API (the Framer connector in Claude).
+2. Put its address in `BUNDLE` in `geo/loader.template.tsx`, run `geo/regen.sh`, and paste `EscapeSite.loader.tsx` into `EscapeWebsite.tsx` in Framer.
+3. Set **Bundle URL** on the EscapeSite on all 13 pages to the new address (or clear it on all of them so the loader's address is used), then publish.
+
+**Search engines and AI answers (SEO and GEO):**
+
+- **Removed:** the site-wide snippet "Escape SEO". It pointed every page's canonical link at the home page, repeated claims the site no longer makes (a free 7-day trial, "trained 27+ months", "200+ languages"), had a placeholder App Store ID and empty verification codes, and printed a stray `-->` at the bottom of every page.
+- **Site-wide snippet** "Escape New Website SEO and GEO" (Site Settings > Custom Code, end of head): site name, theme color, large image previews in search, Safari's App Store banner (`app-id=6751171187`) and JSON-LD naming the company (Organization: Escape Enterprises LLC, hello@escapeapp.ai and the four social profiles) and the site (WebSite).
+- **One snippet per page** (the 13 site pages and `/answers`; Page Settings > Custom Code, end of head): a canonical link to the page's own address and `og:url`. The home page adds MobileApplication JSON-LD (the iPhone app, free). Lucille AI, Marketplace, Innerverse, Pricing and App testing add FAQPage JSON-LD built from the questions printed on the page, so search engines see the same answers visitors read.
+- `seo/head_snippets.json` holds every snippet exactly as published.
+- **`/llms.txt`:** a plain-text guide to the site for AI assistants: what Escape is, its pages, the six answers, the safety and privacy pages and the contact address. Framer can't serve a file at that path, so `/llms.txt` redirects (308) to a text file in the Framer project, https://framerusercontent.com/assets/eVAY8xYk2bRckccFaxgbqiPVic.txt. Its source is `seo/llms.txt`. To change it, upload the new text to the Framer project and point the redirect at the new address (Site Settings > Redirects).
+- **Innerverse page description** (the search snippet): "Walk Escape’s check-ins, breathing and reflection as 3D worlds with Lucille, and play four short realms between them. In testing now: join the test group."
+
+**Answers (`/answers`):**
+
+- A CMS collection **Answers** in Framer, a list page at `/answers` and one page per answer at `/answers/<slug>`, built as native Framer pages in the site's navy, gold and lavender with Gilda Display and Work Sans. They are separate from the EscapeSite bundle: the bundle only handles its own 13 addresses, so the footer link opens the Framer page.
+- Live: what-is-escape, is-escape-free, who-is-lucille, is-escape-private, do-ai-companions-remember and choosing-an-ai-self-care-app, from the November answer drafts (`Escape_Answers_Wave1_Framer_CMS.csv`). The four drafts that need a counselor's read are not in Framer yet. Links that pointed at those four now point at the Safety page or another live answer.
+- Each answer page's title and description come from its **Meta Title** and **Meta Description** fields. Its JSON-LD (Article, FAQPage and BreadcrumbList) comes from the **Schema JSON-LD** field, written into the page by the small `AnswerSchema` code component (it only outputs valid JSON).
+- **Practice Line:** fill it in and the quote shows on that answer's page; leave it empty and it stays hidden. The drafts' review notes and counsel fields were left out of Framer on purpose.
+- Framer adds the list page and the six answers to `sitemap.xml` on its own.
+
+**Checked on the live site:** all 20 addresses return 200 with their own title, exactly one canonical link to themselves, `og:url`, valid JSON-LD, the App Store banner and no stray text. `sitemap.xml` lists all 20. The Innerverse page at 1280 and 390 px loads the new bundle and all four realm pictures, with no sideways scroll and no console errors; `/answers` and an answer page at 390 px have no sideways scroll either. `geo/regen.sh` passed (server render of every page, unpacking, the browser with JavaScript on, off and with the bundle blocked). `geo/test/browser.cjs` now also catches the bundle at a framerusercontent.com address.
+
+**Still to do:**
+
+- Google Search Console and Bing Webmaster Tools: add their verification tags to the site-wide snippet, then submit https://www.escapeapp.ai/sitemap.xml in each.
+- The four counsel-review answers, once they're cleared.
+
+To go back to the previous build: its bundle is `media/site/escape-site.js` in the commit before this one. Upload it to the Framer project, then point the loader's `BUNDLE` and the 13 **Bundle URL** controls at its address.
 
 ## Bundle of Dec 4: World 3 on the Innerverse page
 

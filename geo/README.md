@@ -17,7 +17,9 @@ can read each page. Visitors see the navy loading screen and then the site, as b
    It server-renders every page, pulls the text out, packs it into the loader and runs the tests
    (unpacking against zlib, server render of every page, and a browser run with JavaScript on, off,
    and with the bundle blocked).
-3. Copy `EscapeSite.loader.tsx` to the repo root, paste it into the `EscapeSite` code file in Framer, publish.
+3. Copy `EscapeSite.loader.tsx` to the repo root, paste it into the `EscapeWebsite.tsx` code file in Framer (the EscapeSite component), publish.
+
+Since Dec 11 the bundle is a file in the Framer project. When it changes, upload the new `escape-site.js` there and put its address in `BUNDLE` in `loader.template.tsx` before step 2. After step 3, set **Bundle URL** on the EscapeSite on all 13 pages to the same address. See "Bundle of Dec 11" in the main README.
 
 The text is a copy made at build time. If the bundle is updated and this step is skipped, visitors still
 see the new site, but crawlers read the older wording until the loader is regenerated.

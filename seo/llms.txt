@@ -1,0 +1,37 @@
+# Escape
+
+> Escape is a self-care app for adults, built around Lucille, an AI companion you can talk or type to. A one-minute Mood Scan shapes the day: a soundscape, a breathing or movement session, a journal prompt and one small next step. Escape is free during the preview, on iPhone now, with Android in testing. It is not therapy, a medical device or a crisis service.
+
+Escape is made by Escape Enterprises LLC. Escape Innerverse is a game that goes with the app: 3D worlds built around the same practices, with Lucille beside you, and four short realms between them. The game is in testing.
+
+## The app
+- [Home](https://www.escapeapp.ai/): what Escape is and what it does
+- [Lucille AI](https://www.escapeapp.ai/lucille-ai): the AI companion inside Escape, what she can do and what she won't do
+- [Marketplace](https://www.escapeapp.ai/community): Escape Coins, earned by taking care of yourself and never sold
+- [Pricing](https://www.escapeapp.ai/pricing): free during the Free Preview, with the planned prices after it
+- [App demo](https://www.escapeapp.ai/demo-app): an interactive tour of the app
+- [Join the beta](https://www.escapeapp.ai/beta-test): early access on iPhone and Android
+- [Escape on the App Store](https://apps.apple.com/app/escape-ai-self-care-companion/id6751171187)
+
+## The game
+- [Escape Innerverse](https://www.escapeapp.ai/innerverse): the worlds, the realms and how the game connects to the app
+
+## Answers
+- [All answers](https://www.escapeapp.ai/answers)
+- [What is the Escape app?](https://www.escapeapp.ai/answers/what-is-escape)
+- [Is Escape free?](https://www.escapeapp.ai/answers/is-escape-free)
+- [Who is Lucille and what can she do?](https://www.escapeapp.ai/answers/who-is-lucille)
+- [Is Escape private? What happens to what I tell Lucille?](https://www.escapeapp.ai/answers/is-escape-private)
+- [Do AI companions remember what you tell them?](https://www.escapeapp.ai/answers/do-ai-companions-remember)
+- [What should I look for in an AI self-care app?](https://www.escapeapp.ai/answers/choosing-an-ai-self-care-app)
+
+## Safety and privacy
+- [Safety & Crisis Protocol](https://www.escapeapp.ai/safety): what happens when someone may be at risk, with crisis lines by country
+- [Privacy Policy](https://www.escapeapp.ai/privacy-policy)
+- [Consumer Health Data Privacy Policy](https://www.escapeapp.ai/consumer-health-data)
+- [Terms of Service](https://www.escapeapp.ai/terms)
+- [Delete your account](https://www.escapeapp.ai/delete-account)
+- [Cookie Policy](https://www.escapeapp.ai/cookie-policy)
+
+## Contact
+- hello@escapeapp.ai

@@ -1710,7 +1710,7 @@ const __SiteFooter = (() => {
      */
     function SiteFooter(p: Props) {
         const cols = [
-            { title: "Product", links: [["Lucille AI", ROUTES.lucille], ["Pricing", ROUTES.pricing], ["App demo", ROUTES.demo], ["Innerverse", ROUTES.innerverse], ["Discord", LINKS.discord]] },
+            { title: "Product", links: [["Lucille AI", ROUTES.lucille], ["Pricing", ROUTES.pricing], ["App demo", ROUTES.demo], ["Innerverse", ROUTES.innerverse], ["Answers", "/answers"], ["Discord", LINKS.discord]] },
             { title: "Rewards", links: [["Marketplace", ROUTES.marketplace], ["Influencer program", LINKS.influencers], ["Back us on Indiegogo", LINKS.indiegogo], ["Beta Discord", LINKS.discord], ["App testing", ROUTES.beta]] },
             { title: "Company", links: [["Privacy Policy", ROUTES.privacy], ["Consumer Health Data", ROUTES.health], ["Terms of Service", ROUTES.terms], ["Safety", ROUTES.safety], ["Cookie Policy", ROUTES.cookies], ["Contact", `mailto:${p.contactEmail}`]] },
         ]
@@ -3127,7 +3127,7 @@ const __InnerversePage = (() => {
     //
     // Order: the trailer first (a minute of real gameplay answers "what is it" fastest), then what only
     // Escape's game has (the app's practices as play, the mood link, Lucille), the three built worlds, a
-    // visit to chapter one, the realms (one playable, two in development), how the app and the game link,
+    // visit to chapter one, the four realms (in testing, against computer players), how the app and the game link,
     // questions, and one action: join the test group (the App testing page with the Innerverse picked).
     // Every picture is a capture from the current build. Media: MEDIA_BASE + "innerverse/" (mirrored in
     // EscapeLLC/media/innerverse). A world without a capture shows its orb in the world's color.
@@ -3136,6 +3136,18 @@ const __InnerversePage = (() => {
     const IV = MEDIA_BASE + "innerverse/"
 
     interface Props { testHref: string; trailer: string; trailerSmall: string; poster: string; world1: any; world2: any; world3: any }
+
+    // The four realms, Dec 11, 2026. New stills are hosted in the Framer project (framerusercontent.com).
+    const REALMS = [
+        { name: "Lava Floor Stomp", kind: "Realm · arena", img: IV + "realm_lava_floor_stomp.jpg", alt: "A player on a floor of hexagon tiles over lava, one tile cracked open",
+          body: "Every step cracks a tile. Three cracks and it drops. Last one standing wins. Three levels: First Steps, Double Stack and Power Up." },
+        { name: "Tidal Flow", kind: "Realm · river race", img: "https://framerusercontent.com/images/lbelgnmDPHlPpmDh0c17MJVzNq8.jpg", alt: "A rider on a glowing board racing down a canyon river at sunset, with speed lines and floating orbs",
+          body: "Ride a glowing board down a canyon river against seven computer riders. Hop the logs, hit the boost strips, grab the coins and launch off the chutes." },
+        { name: "Sunline Circuit", kind: "Realm · foot race", img: "https://framerusercontent.com/images/eLl9ShJsU4Fpulkfg252e1Qag.jpg", alt: "The Sunline Circuit results screen: eight runners and their times, sun gates, falls and top speed",
+          body: "Sprint a sunlit circuit against seven runners. Speed strips push you faster, launch pads carry you over the gaps, and punchers knock you off your line." },
+        { name: "Splash Gauntlet", kind: "Realm · team gauntlet", img: "https://framerusercontent.com/images/mavQPNMMFM9vt1HnNUa0WfyDCJk.jpg", alt: "Runners crossing stepping stones on a checkered course over the water, with a team waiting in the stands",
+          body: "Run a 600-meter course over the water with a team of eight, past 20 hazards. Your team's total is ranked against three teams waiting in the stands." },
+    ]
 
     const WORLDS = [
         { k: "World 1 · Root", name: "Fog of Disillusionment", key: "world1", tint: "#E5484D",
@@ -3272,26 +3284,18 @@ const __InnerversePage = (() => {
 
                 <section className="esc-sec">
                     <div className="esc-wrap">
-                        <SectionHead eyebrow="Realms" title="Quick rounds you can lose and laugh at" lede="Short games between the worlds. One is playable now, and two more are being built." />
+                        <SectionHead eyebrow="Realms" title="Quick rounds you can lose and laugh at" lede="Short games between the worlds. All four are in testing, and for now you play them against computer players. Online play with friends is planned." />
                         <div className="iv-realms">
-                            <Reveal className="esc-glass iv-realm-main">
-                                <img src={IV + "realm_lava_floor_stomp.jpg"} alt="A player on a floor of hexagon tiles over lava, one tile cracked open" loading="lazy" decoding="async" width={1600} height={900} />
-                                <div className="iv-in">
-                                    <span className="esc-over">Realm · arena</span>
-                                    <h3 className="esc-d" style={{ fontSize: 24, margin: 0 }}>Lava Floor Stomp</h3>
-                                    <p className="esc-p" style={{ fontSize: 15 }}>Every step cracks a tile. Three cracks and it drops. Last one standing wins. Three levels: First Steps, Double Stack and Power Up.</p>
-                                </div>
-                            </Reveal>
-                            <Reveal className="esc-glass iv-dev" delay={0.05}>
-                                <span className="esc-soon">In development</span>
-                                <h3 className="esc-d" style={{ fontSize: 22, margin: 0 }}>Obstacle course</h3>
-                                <p className="esc-p" style={{ fontSize: 15 }}>Run, jump and wobble through a course where falling is part of the fun.</p>
-                            </Reveal>
-                            <Reveal className="esc-glass iv-dev" delay={0.1}>
-                                <span className="esc-soon">In development</span>
-                                <h3 className="esc-d" style={{ fontSize: 22, margin: 0 }}>Waterslide race</h3>
-                                <p className="esc-p" style={{ fontSize: 15 }}>Race down a winding slide and try to beat your own best run.</p>
-                            </Reveal>
+                            {REALMS.map((r, i) => (
+                                <Reveal key={r.name} delay={i * 0.05} className="esc-glass iv-realm-main">
+                                    <img src={r.img} alt={r.alt} loading="lazy" decoding="async" width={1280} height={720} />
+                                    <div className="iv-in">
+                                        <span className="esc-over">{r.kind}</span>
+                                        <h3 className="esc-d" style={{ fontSize: 24, margin: 0 }}>{r.name}</h3>
+                                        <p className="esc-p" style={{ fontSize: 15 }}>{r.body}</p>
+                                    </div>
+                                </Reveal>
+                            ))}
                         </div>
                     </div>
                 </section>
@@ -3301,8 +3305,8 @@ const __InnerversePage = (() => {
                         <SectionHead center eyebrow="One account" title="Your phone and the game stay in step" />
                         <div className="esc-grid g3">
                             <Feature icon="lock" title="Link once" body="The game shows a short code. Enter it in the Escape app and the game signs in. No password is typed into the game." />
-                            <Feature icon="orb" title="Everything carries over" body="Your mood, your progress and your Escape Coins move between the app and the game." delay={0.05} />
-                            <Feature icon="coin" title="Coins are earned" body="You earn Escape Coins by taking care of yourself, in the app and in the game. They are never sold." delay={0.1} />
+                            <Feature icon="orb" title="Your mood comes with you" body="The check-in you make in the app sets the mood and colors of the game." delay={0.05} />
+                            <Feature icon="coin" title="Coins are earned, never sold" body="You earn Escape Coins by taking care of yourself. Earning them in the game is coming next." delay={0.1} />
                         </div>
                     </div>
                 </section>
@@ -3312,7 +3316,8 @@ const __InnerversePage = (() => {
                         <SectionHead center eyebrow="Questions" title="Innerverse, answered" />
                         <Faq items={[
                             { q: "What is the Innerverse?", a: "A game that goes with the Escape app. You walk through 3D worlds built around the same practices as the app (breathing, pacing and reflection) with Lucille beside you." },
-                            { q: "How does it connect to the app?", a: "You link the game to your Escape account once, with a short code. After that your mood, progress and Escape Coins carry over." },
+                            { q: "How does it connect to the app?", a: "You link the game to your Escape account once, with a short code. Your check-in mood carries into the game, and earning Escape Coins in the game is coming next." },
+                            { q: "What are the realms?", a: "Short games between the worlds: Lava Floor Stomp, Tidal Flow, Sunline Circuit and Splash Gauntlet. For now you play them against computer players." },
                             { q: "Who is Lucille?", a: "Lucille is an AI companion. She is not a therapist or a crisis service." },
                             { q: "Who is it for?", a: "Escape and the Innerverse are for adults, 18 and over." },
                             { q: "When can I play?", a: "The game is in testing now. Join the test group to play early." },
@@ -3340,8 +3345,7 @@ const __InnerversePage = (() => {
     .iv-spine{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3cqi,44px);align-items:center;margin-top:clamp(22px,3cqi,40px)}
     .iv-spine-pic{border-radius:24px;overflow:hidden;padding:0}
     .iv-spine-pic img{aspect-ratio:5/3}
-    .iv-realms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
-    .iv-realm-main{grid-row:span 2}
+    .iv-realms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
     .iv-dev{border-radius:24px;padding:22px 22px 24px;display:grid;gap:10px;align-content:start;justify-items:start}
     @container (max-width:900px){.iv-spine,.iv-realms{grid-template-columns:minmax(0,1fr)}.iv-realm-main{grid-row:auto}}
     `
@@ -3358,7 +3362,7 @@ const __InnerversePage = (() => {
         // Captures from the current build (Nov 2026; World 3 from the Unreal build of Dec 4). Replace from Framer any time.
         world1: IV + "ch1_fog.jpg",
         world2: IV + "w2_bridge.jpg",
-        world3: IV + "w3_sanctum.jpg",
+        world3: "https://framerusercontent.com/images/nqkMQzNHdP87yEsU3EIhZKLuAQ.jpg", // w3_sanctum.jpg, hosted in the Framer project (Dec 11)
     }
     addPropertyControls(InnerversePage, {
         testHref: { type: ControlType.Link, title: "Test group link" },

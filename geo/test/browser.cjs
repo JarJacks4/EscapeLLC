@@ -20,7 +20,7 @@ async function open(browser, { url, key, props, js = true, bundleMode = 'ok', de
       if (u.pathname === '/client.js') return route.fulfill({ contentType: 'application/javascript', body: client })
       return route.fulfill({ contentType: 'text/html', body: page_html(key, props) })
     }
-    if (u.hostname === 'storage.googleapis.com' && u.pathname.endsWith('/escape-site.js')) {
+    if ((u.hostname === 'storage.googleapis.com' && u.pathname.endsWith('/escape-site.js')) || (u.hostname === 'framerusercontent.com' && u.pathname.endsWith('.js'))) {
       if (bundleMode === 'fail') return route.abort()
       if (delay) await new Promise((r) => setTimeout(r, delay))
       return route.fulfill({ contentType: 'application/javascript', body: bundle })

@@ -1,5 +1,5 @@
 // Escape website: the one Framer code file (name it EscapeSite).
-// It loads the site bundle (media/site/escape-site.js in the Escape media bucket) and renders it.
+// It loads the site bundle (escape-site.js, hosted as an asset of this Framer project since Dec 11, 2026) and renders it.
 // It also carries the text of every page, so the HTML Framer publishes has real headings, paragraphs
 // and links before any JavaScript runs. Search engines and AI crawlers that do not run JavaScript
 // read that text, and it is what shows if scripts are blocked or the bundle fails to load.
@@ -10,7 +10,7 @@ import * as Framer from "framer"
 import * as Motion from "framer-motion"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
-const BUNDLE = "https://storage.googleapis.com/escape-self-care-505618-escape-media/web/site/escape-site.js"
+const BUNDLE = "https://framerusercontent.com/assets/RLk8azuIBWpg2tJCRJ2l7L0AAk.js"
 
 // Every page's text: "key<TAB>html" lines, ASCII only, raw-deflated, base64. unpack() reads it back.
 const PACKED = "__PAGES__"

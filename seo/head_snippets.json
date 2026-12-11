@@ -1,0 +1,80 @@
+{
+  "note": "Custom code live on escapeapp.ai (Framer, Dec 11, 2026). Site-wide snippet and one snippet per page, all at the end of <head>.",
+  "siteWide": {
+    "name": "Escape New Website SEO and GEO",
+    "placement": "end of head, every page",
+    "code": "<meta property=\"og:site_name\" content=\"Escape\">\n<meta name=\"theme-color\" content=\"#0B1230\">\n<meta name=\"robots\" content=\"max-image-preview:large\">\n<meta name=\"apple-itunes-app\" content=\"app-id=6751171187\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.escapeapp.ai/#organization\",\"name\":\"Escape\",\"legalName\":\"Escape Enterprises LLC\",\"url\":\"https://www.escapeapp.ai/\",\"email\":\"hello@escapeapp.ai\",\"sameAs\":[\"https://www.instagram.com/escapeselfcare\",\"https://www.tiktok.com/@escapeselfcare\",\"https://www.facebook.com/profile.php?id=61596011750533\",\"https://www.linkedin.com/company/escapeappai/\"]},{\"@type\":\"WebSite\",\"@id\":\"https://www.escapeapp.ai/#website\",\"name\":\"Escape\",\"url\":\"https://www.escapeapp.ai/\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https://www.escapeapp.ai/#organization\"}}]}</script>"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "name": "SEO: /",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"MobileApplication\",\"@id\":\"https://www.escapeapp.ai/#app\",\"name\":\"Escape: AI Self-Care Companion\",\"alternateName\":\"Escape\",\"description\":\"Escape is a self-care app for everyday wellbeing: a one-minute Mood Scan, Lucille the AI companion, soundscapes, movement and rewards. Free during the preview.\",\"operatingSystem\":\"iOS\",\"applicationCategory\":\"HealthApplication\",\"url\":\"https://www.escapeapp.ai/\",\"installUrl\":\"https://apps.apple.com/app/escape-ai-self-care-companion/id6751171187\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"},\"publisher\":{\"@id\":\"https://www.escapeapp.ai/#organization\"}}</script>"
+    },
+    {
+      "path": "/lucille-ai",
+      "name": "SEO: /lucille-ai",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/lucille-ai\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/lucille-ai\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"@id\":\"https://www.escapeapp.ai/lucille-ai#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Is Lucille a therapist?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Lucille is a self-care companion. She can help you reflect, slow down and build small habits, but she doesn't diagnose or treat anything and isn't a substitute for a professional. If you're in crisis, contact local emergency services (in the US, call or text 988).\"}},{\"@type\":\"Question\",\"name\":\"Does she remember what I tell her?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lucille keeps the context that makes her helpful (your check-ins, goals and recent conversations) so you don't have to repeat yourself. You can delete your account and its data from Settings in the app at any time.\"}},{\"@type\":\"Question\",\"name\":\"Can I talk to her out loud?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. You can type or use voice. Her voice is warm with a slightly synthetic finish on purpose, so it's always clear you're talking with an AI.\"}},{\"@type\":\"Question\",\"name\":\"Is Lucille included in my plan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lucille is part of the Escape Journey Pass, along with everything else in the app. See pricing.\"}}]}</script>"
+    },
+    {
+      "path": "/community",
+      "name": "SEO: /community",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/community\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/community\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"@id\":\"https://www.escapeapp.ai/community#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Do coins cost money?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Coins are earned only by taking care of yourself in the app. They can't be bought, and they have no cash value.\"}},{\"@type\":\"Question\",\"name\":\"What can I redeem coins for?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Themes, avatar items and new soundscapes in the app, and real-world gift cards once Marketplace rewards open.\"}},{\"@type\":\"Question\",\"name\":\"Why are there daily limits?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"So coins reward real self-care rather than tapping. Each activity has a small daily cap, shown above.\"}},{\"@type\":\"Question\",\"name\":\"What happens at 1,000 coins?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Your Energy Scan opens with the first center, Grounding. Every 1,000 lifetime coins after that opens the next of the seven centers. Spending coins never takes a level away.\"}}]}</script>"
+    },
+    {
+      "path": "/innerverse",
+      "name": "SEO: /innerverse",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/innerverse\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/innerverse\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"@id\":\"https://www.escapeapp.ai/innerverse#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is the Innerverse?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A game that goes with the Escape app. You walk through 3D worlds built around the same practices as the app (breathing, pacing and reflection) with Lucille beside you.\"}},{\"@type\":\"Question\",\"name\":\"How does it connect to the app?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"You link the game to your Escape account once, with a short code. Your check-in mood carries into the game, and earning Escape Coins in the game is coming next.\"}},{\"@type\":\"Question\",\"name\":\"What are the realms?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Short games between the worlds: Lava Floor Stomp, Tidal Flow, Sunline Circuit and Splash Gauntlet. For now you play them against computer players.\"}},{\"@type\":\"Question\",\"name\":\"Who is Lucille?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lucille is an AI companion. She is not a therapist or a crisis service.\"}},{\"@type\":\"Question\",\"name\":\"Who is it for?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Escape and the Innerverse are for adults, 18 and over.\"}},{\"@type\":\"Question\",\"name\":\"When can I play?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The game is in testing now. Join the test group to play early.\"}}]}</script>"
+    },
+    {
+      "path": "/pricing",
+      "name": "SEO: /pricing",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/pricing\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/pricing\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"@id\":\"https://www.escapeapp.ai/pricing#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Is Escape really free right now?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Everything in the Journey Pass is free during the Free Preview. No card needed.\"}},{\"@type\":\"Question\",\"name\":\"What will it cost later?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The plan is $9.99 a month or $47.95 a year after the preview. We'll announce it well ahead of time.\"}},{\"@type\":\"Question\",\"name\":\"Will I be charged automatically when the preview ends?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Nothing is charged during the preview, and you'll choose a plan yourself if you want to keep going.\"}},{\"@type\":\"Question\",\"name\":\"Is my data secure?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Your data travels encrypted, is never sold, and you can delete your account from Settings at any time. Read the privacy policy.\"}}]}</script>"
+    },
+    {
+      "path": "/demo-app",
+      "name": "SEO: /demo-app",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/demo-app\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/demo-app\">"
+    },
+    {
+      "path": "/privacy-policy",
+      "name": "SEO: /privacy-policy",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/privacy-policy\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/privacy-policy\">"
+    },
+    {
+      "path": "/beta-test",
+      "name": "SEO: /beta-test",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/beta-test\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/beta-test\">\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"@id\":\"https://www.escapeapp.ai/beta-test#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How long does the beta last?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"About 4 weeks. We'll always tell you before a test round ends.\"}},{\"@type\":\"Question\",\"name\":\"Which phones can I test on?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Recent iPhones through TestFlight, and Android phones through the Google Play testing track.\"}},{\"@type\":\"Question\",\"name\":\"Is my data private?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Beta data is encrypted and handled under the same standards as the app, and it's never sold. See the privacy policy.\"}},{\"@type\":\"Question\",\"name\":\"How often will you ask for feedback?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"About once a week, through Discord, a short Maze study or the in-app feedback button. All optional.\"}},{\"@type\":\"Question\",\"name\":\"Can I invite friends?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. After your first week you'll get three invite codes to share.\"}},{\"@type\":\"Question\",\"name\":\"Is Escape a replacement for therapy?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Escape is a self-care app. It doesn't diagnose or treat. If you're in crisis in the US, call or text 988.\"}}]}</script>"
+    },
+    {
+      "path": "/terms",
+      "name": "SEO: /terms",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/terms\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/terms\">"
+    },
+    {
+      "path": "/safety",
+      "name": "SEO: /safety",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/safety\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/safety\">"
+    },
+    {
+      "path": "/delete-account",
+      "name": "SEO: /delete-account",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/delete-account\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/delete-account\">"
+    },
+    {
+      "path": "/consumer-health-data",
+      "name": "SEO: /consumer-health-data",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/consumer-health-data\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/consumer-health-data\">"
+    },
+    {
+      "path": "/cookie-policy",
+      "name": "SEO: /cookie-policy",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/cookie-policy\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/cookie-policy\">"
+    },
+    {
+      "path": "/answers",
+      "name": "Answers",
+      "code": "<link rel=\"canonical\" href=\"https://www.escapeapp.ai/answers\">\n<meta property=\"og:url\" content=\"https://www.escapeapp.ai/answers\">"
+    }
+  ]
+}
