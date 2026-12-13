@@ -152,6 +152,16 @@ The site is drawn by JavaScript, so on its own the published HTML has no text. `
 
 State on Nov 12 before the change: only `/` ran the new site; `/lucille-ai`, `/community`, `/pricing`, `/innerverse`, `/beta-test`, `/demo-app` and `/privacy-policy` still served the old native Framer pages, and `/terms`, `/safety`, `/delete-account`, `/cookie-policy` and `/consumer-health-data` returned Framer's 404.
 
+## Dec 11 update: the new company address
+
+Live on escapeapp.ai (published from Claude through the Framer connector on Dec 11, 2026, version `fc29c5c84`).
+
+- **Address:** Escape Enterprises LLC, 1060 North Capitol Ave, Indianapolis, IN 46204. It is the `address` default of `LegalPage` in `EscapeSite.tsx`, so it shows in the contact box at the end of all six legal pages and in the contact lines of the Privacy Policy, Consumer Health Data, Terms of Service and Safety pages. Those four pages now say "Last updated: December 11, 2026".
+- **Bundle:** https://framerusercontent.com/assets/SePKfheOE8waWxm9jRSxDQg0VA.js, byte for byte `media/site/escape-site.js` (279,910 bytes). `BUNDLE` in `geo/loader.template.tsx` and both loaders, the code file `EscapeWebsite.tsx` in Framer and the **Bundle URL** on all 13 pages now point there. To go back, use the `RLk8…` bundle in "Bundle of Dec 11" below.
+- **Structured data:** the Organization JSON-LD in the site-wide snippet now includes the postal address (`seo/head_snippets.json` holds it as published).
+- **`/llms.txt` (not finished):** `seo/llms.txt` has the address and is uploaded to the Framer project as https://framerusercontent.com/assets/LxqhzsVaBr2Ih83wYjyq9Ahrkz8.txt, but the live `/llms.txt` still redirects to the old file. Framer refused to change the redirect because the project's plan doesn't include redirects. To finish it, open Site Settings > Redirects in Framer and point `/llms.txt` at the new file; Framer may ask for a plan that includes redirects.
+- **Older copies:** `code/EscapeSite.tsx` and `code/LegalPage.tsx` (kept for reference) had a "[confirm mailing address]" placeholder; it now reads the new address.
+
 ## Bundle of Dec 11: four realms, Answers pages, SEO and GEO
 
 Already live on escapeapp.ai (Framer, published Dec 11, 7:40 AM UTC). There is nothing to upload from Cloud Shell this time: the bundle and the new pictures are hosted in the Framer project. Staging is off in this Framer project, so **Publish** goes straight to the live site.

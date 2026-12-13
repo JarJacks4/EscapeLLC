@@ -109,7 +109,7 @@ function privacy(p: Props): Section[] {
         { id: "rights", title: "Your rights by state", body: <><p>Depending on where you live, you can ask to know, access, correct, delete or get a copy of your personal information, and to opt out of sale, sharing for targeted advertising and profiling. We don't sell or share data for advertising, so those apply automatically.</p>{ul([<><strong>California (CCPA/CPRA):</strong> you can limit our use of sensitive personal information. We already use it only to provide Escape. We do not discriminate against you for using your rights.</>, <><strong>Washington, Nevada and Connecticut:</strong> see the <a className="esc-link" href={ROUTES.health}>Consumer Health Data Privacy Policy</a>.</>, <><strong>EEA and UK:</strong> you have rights under the GDPR, including to object and to complain to your data protection authority.</>])}<p>To make a request, use Privacy & data in the app or email {p.email}. We'll confirm who you are, answer within 45 days, and tell you if we need more time. If we decline, you can appeal by replying "Appeal" to our answer; we'll respond within 45 days and, if you're still unhappy, you can contact your state attorney general.</p></> },
         { id: "kids", title: "Children and teens", body: <><p>Escape is for people 13 and older. If we learn someone is under 13, we block the app and delete their account and data.</p><p>For 13- to 17-year-olds we add protections: a reminder every hour that Lucille is an AI, reminders to take a break, no partner rewards, and no AI experiments.</p></> },
         { id: "dnt", title: "Website and Do Not Track", body: <><p>This website doesn't track you across other sites, uses no advertising cookies, and treats every visit the same whether or not your browser sends Do Not Track or Global Privacy Control.</p></> },
-        { id: "changes", title: "Changes and contact", body: <><p>We'll update this page when our practices change and tell you in the app about significant changes.</p><p>Questions: {p.email}. {p.company} · Attn: Privacy & Legal · [confirm mailing address]. Governing law: [confirm with counsel].</p></> },
+        { id: "changes", title: "Changes and contact", body: <><p>We'll update this page when our practices change and tell you in the app about significant changes.</p><p>Questions: {p.email}. {p.company} · Attn: Privacy & Legal · 1060 North Capitol Ave, Indianapolis, IN 46204. Governing law: [confirm with counsel].</p></> },
     ]
 }
 
@@ -121,7 +121,7 @@ function healthData(p: Props): Section[] {
         { id: "purposes", title: "Why we use it", body: <>{ul([<>To provide the features you ask for: check-ins, journal, Lucille, plans, Soundscapes and the Energy Scan.</>, <>To show crisis resources when someone may be at risk.</>, <>To keep the service secure and working.</>])}<p>We ask for your consent before collecting health data, and separately before sharing it, except where it's strictly needed to provide the feature you asked for.</p></> },
         { id: "sharing", title: "Who receives it", body: <>{ul([<><strong>Processors that run Escape for us:</strong> Google Cloud and Firebase (storage), OpenAI (Lucille's replies and transcription), Anthropic (only for adults in our opt-in Lucille experiment).</>, <><strong>Nobody else,</strong> unless the law requires it or someone's life is at risk.</>])}<p>We never sell consumer health data and never use it for advertising. We do not set up geofences around places where people get health care.</p></> },
         { id: "rights", title: "Your rights", body: <>{ul([<>Confirm whether we collect, share or sell your health data, and see a list of the third parties that received it.</>, <>Get a copy of your health data (Profile → Privacy & data → Download my data).</>, <>Withdraw consent at any time in Privacy & data.</>, <>Delete your health data. We act within 45 days (30 days in Nevada) and pass the request to our processors.</>, <>Appeal a decision by replying "Appeal" to our answer. If you're still unhappy, you can contact the Washington Attorney General at <a className="esc-link" href="https://www.atg.wa.gov/file-complaint" target="_blank" rel="noopener noreferrer">atg.wa.gov</a>.</>])}<p>Use Privacy & data in the app, the <a className="esc-link" href={ROUTES.deleteAccount}>delete-account page</a>, or email {p.email}.</p></> },
-        { id: "contact", title: "Contact", body: <><p>{p.email}. {p.company} · Attn: Privacy & Legal · [confirm mailing address].</p></> },
+        { id: "contact", title: "Contact", body: <><p>{p.email}. {p.company} · Attn: Privacy & Legal · 1060 North Capitol Ave, Indianapolis, IN 46204.</p></> },
     ]
 }
 
@@ -138,7 +138,7 @@ function terms(p: Props): Section[] {
         { id: "ip", title: "Our content", body: <><p>Escape's app, Soundscapes, Lucille's voice and character, the Innerverse and our brand belong to us or our licensors. You may use them only inside Escape for your personal use.</p></> },
         { id: "liability", title: "Disclaimers and liability", body: <><p>Escape is provided "as is" and "as available". To the extent the law allows, {p.company} isn't liable for indirect or consequential losses, and our total liability is limited to the greater of what you paid us in the past 12 months or $50. Some places don't allow these limits, so they may not apply to you.</p></> },
         { id: "disputes", title: "Disputes", body: <><p>[confirm with counsel: governing law, venue, informal-resolution period, arbitration or small-claims terms, and class-action waiver, if any].</p></> },
-        { id: "changes", title: "Changes, ending and contact", body: <><p>We may update these terms and will tell you in the app about significant changes. You can stop using Escape and delete your account at any time; we may end access if you break these terms.</p><p>Questions: support@escapeapp.ai. {p.company} · Attn: Privacy & Legal · [confirm mailing address].</p></> },
+        { id: "changes", title: "Changes, ending and contact", body: <><p>We may update these terms and will tell you in the app about significant changes. You can stop using Escape and delete your account at any time; we may end access if you break these terms.</p><p>Questions: support@escapeapp.ai. {p.company} · Attn: Privacy & Legal · 1060 North Capitol Ave, Indianapolis, IN 46204.</p></> },
     ]
 }
 
@@ -151,7 +151,7 @@ function safety(p: Props): Section[] {
         { id: "teens", title: "Extra protections for teens", body: <>{ul([<>Hourly AI reminders and break reminders.</>, <>No romantic or sexual content; Lucille is instructed to refuse it for everyone.</>, <>No partner rewards and no AI experiments.</>, <>[confirm: teen memory and notification defaults and parental controls before July 1, 2027 (California SB 1119)]</>])}</> },
         { id: "report", title: "Reporting a reply", body: <><p>Tap <strong>Report</strong> under any reply from Lucille, or email support@escapeapp.ai with the date and time. Our team reviews safety reports within [confirm: hours/days], and we use them to fix Lucille and our safety checks.</p></> },
         { id: "annual", title: "Yearly reporting", body: <><p>Starting July 1, 2027, we report each year to the California Office of Suicide Prevention, and where required to other states, how many times we showed crisis resources and the protocols on this page. Reports contain no personal information.</p></> },
-        { id: "contact", title: "Contact", body: <><p>Safety questions: support@escapeapp.ai. {p.company} · Attn: Privacy & Legal · [confirm mailing address].</p></> },
+        { id: "contact", title: "Contact", body: <><p>Safety questions: support@escapeapp.ai. {p.company} · Attn: Privacy & Legal · 1060 North Capitol Ave, Indianapolis, IN 46204.</p></> },
     ]
 }
 
@@ -205,7 +205,7 @@ LegalPage.defaultProps = {
     lastUpdated: "October 27, 2026",
     company: "Escape Enterprises LLC",
     email: "privacy@escapeapp.ai",
-    address: "Escape Enterprises LLC · Attn: Privacy & Legal · [confirm mailing address]",
+    address: "Escape Enterprises LLC · Attn: Privacy & Legal · 1060 North Capitol Ave, Indianapolis, IN 46204",
     draft: true,
 }
 addPropertyControls(LegalPage, {
