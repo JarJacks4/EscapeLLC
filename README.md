@@ -152,6 +152,13 @@ The site is drawn by JavaScript, so on its own the published HTML has no text. `
 
 State on Nov 12 before the change: only `/` ran the new site; `/lucille-ai`, `/community`, `/pricing`, `/innerverse`, `/beta-test`, `/demo-app` and `/privacy-policy` still served the old native Framer pages, and `/terms`, `/safety`, `/delete-account`, `/cookie-policy` and `/consumer-health-data` returned Framer's 404.
 
+## Dec 14 update: the game in the Privacy Policy
+
+Live on escapeapp.ai (published from Claude through the Framer connector on Dec 14, 2026, version `e181eae77`).
+
+- **Privacy Policy:** a new section 11, "Escape Innerverse (the game)", says the App Store version of the game works without an account, keeps progress, journal lines and settings only on the device, uses the camera only for "See it in your room" without recording or sending the picture, and that this policy will be updated before the game can link to an Escape account. The page now says "Last updated: December 14, 2026". The other legal pages are unchanged.
+- **Bundle:** https://framerusercontent.com/assets/WA08q5mKnHC1BaW6GCpgyJ0ao.js, byte for byte `media/site/escape-site.js` (280,568 bytes). `BUNDLE` in `geo/loader.template.tsx` and both loaders, the code file `EscapeWebsite.tsx` in Framer and the **Bundle URL** on all 13 pages now point there. `geo/regen.sh` passed. To go back, use the `SePK…` bundle in "Dec 11 update" below.
+
 ## Dec 11 update: the new company address
 
 Live on escapeapp.ai (published from Claude through the Framer connector on Dec 11, 2026, version `fc29c5c84`).
