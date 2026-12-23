@@ -10,7 +10,7 @@ import * as Framer from "framer"
 import * as Motion from "framer-motion"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
-const BUNDLE = "https://framerusercontent.com/assets/WA08q5mKnHC1BaW6GCpgyJ0ao.js"
+const BUNDLE = "https://framerusercontent.com/assets/5JRoNKuKrHOuXNhQuLNLOcJE.js"
 
 // Every page's text: "key<TAB>html" lines, ASCII only, raw-deflated, base64. unpack() reads it back.
 const PACKED = "__PAGES__"

@@ -152,6 +152,17 @@ The site is drawn by JavaScript, so on its own the published HTML has no text. `
 
 State on Nov 12 before the change: only `/` ran the new site; `/lucille-ai`, `/community`, `/pricing`, `/innerverse`, `/beta-test`, `/demo-app` and `/privacy-policy` still served the old native Framer pages, and `/terms`, `/safety`, `/delete-account`, `/cookie-policy` and `/consumer-health-data` returned Framer's 404.
 
+## Dec 23 update: For employers
+
+Ready in the Framer project since Dec 23, 2026, and not published when this was written. It goes live with the next publish, which waits for the Escape Benefits web app (benefits.escapeapp.ai) to be online, because the page's button leads there.
+
+- **For employers:** the site's menu and the footer's Product column have a new link, "For employers". It opens `/benefits`, a page built in Framer itself (not one of this component's pages), so the link is a normal page load. `EMPLOYERS_HREF` in `EscapeSite.tsx` holds the address.
+- **The `/benefits` page:** Escape Benefits for companies: what it is, the price ($2 per user a month) and a button to the HR portal at benefits.escapeapp.ai, where a company without an invitation can ask for one after signing in. The page carries the Escape Benefits mark, and the Answers pages' headers link to it too.
+- **Menu:** the links no longer wrap onto two lines. They tighten at 1200 px and fold into the menu button at 1100 px (it was 900 px), since the menu has one more link.
+- **Bundle:** https://framerusercontent.com/assets/5JRoNKuKrHOuXNhQuLNLOcJE.js, byte for byte `media/site/escape-site.js` (280,720 bytes). `BUNDLE` in `geo/loader.template.tsx` and both loaders, the code file `EscapeWebsite.tsx` in Framer and the **Bundle URL** on every page point there. To go back, use the `WA08…` bundle in "Dec 14 update" below.
+- **Loader text:** both loaders were regenerated, so the page text that crawlers read has the new link.
+- **Test:** `geo/test/navfit.cjs` opens the site at several widths and checks that "For employers" is in the menu, that the menu fits on one line or folds into the button, and that the link leaves the site for `/benefits`. Run it in `geo/test` after `build_test.mjs`: `LIVE_BUNDLE=../../media/site/escape-site.js node navfit.cjs`.
+
 ## Dec 14 update: the game in the Privacy Policy
 
 Live on escapeapp.ai (published from Claude through the Framer connector on Dec 14, 2026, version `e181eae77`).

@@ -3,14 +3,14 @@
 // It also carries the text of every page, so the HTML Framer publishes has real headings, paragraphs
 // and links before any JavaScript runs. Search engines and AI crawlers that do not run JavaScript
 // read that text, and it is what shows if scripts are blocked or the bundle fails to load.
-// The text is generated from the site source (EscapeLLC/geo). Text built: 2026-12-14 (lite: legal pages carry their title and summary only)
+// The text is generated from the site source (EscapeLLC/geo). Text built: 2026-12-23 (lite: legal pages carry their title and summary only)
 import * as React from "react"
 import * as JSX from "react/jsx-runtime"
 import * as Framer from "framer"
 import * as Motion from "framer-motion"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
-const BUNDLE = "https://framerusercontent.com/assets/WA08q5mKnHC1BaW6GCpgyJ0ao.js"
+const BUNDLE = "https://framerusercontent.com/assets/5JRoNKuKrHOuXNhQuLNLOcJE.js"
 
 // Every page's text: "key<TAB>html" lines, ASCII only, raw-deflated, base64. unpack() reads it back.
 const PACKED = 
@@ -89,7 +89,7 @@ const PACKED =
     "agKigwhWSInBBGfF8DrWB3yKcx9DcyDUl9b4HrTXW7ouXsnCjt0m2tO/QLQ8nCguw912nbPbcnDqbHB8VGWNp+OlPo4krkNKYxwTN19ZKbukvRW/iDpoCj3+jDCDcht/IMsb/Io3XDMh/FfK8Y+MEgfihsN9dE0/" +
     "p/NCGUC+dzbYyrb/c0tPB3jajQLXhvLzBR187bRfF7Tjg41cB2fjyEdEiItKTQAGOomVDr2jc0GcxmFOSFKlNCPAsKy3+D8LPOWKv6wJRjlMCHenIz/+mGR5B1/y3j0Q8JGDdo/L9Xv4c8j17H9YEypr11r5I7sf" +
     "v99pUf9vjfH/AA=="
-const NAV = "<nav aria-label=\"Escape pages\"><a href=\"/\">Home</a> &#183; <a href=\"/lucille-ai\">Lucille AI</a> &#183; <a href=\"/community\">Marketplace</a> &#183; <a href=\"/pricing\">Pricing</a> &#183; <a href=\"/innerverse\">Innerverse</a> &#183; <a href=\"/beta-test\">App testing</a> &#183; <a href=\"/demo-app\">App demo</a> &#183; <a href=\"/answers\">Answers</a></nav>"
+const NAV = "<nav aria-label=\"Escape pages\"><a href=\"/\">Home</a> &#183; <a href=\"/lucille-ai\">Lucille AI</a> &#183; <a href=\"/community\">Marketplace</a> &#183; <a href=\"/pricing\">Pricing</a> &#183; <a href=\"/innerverse\">Innerverse</a> &#183; <a href=\"/beta-test\">App testing</a> &#183; <a href=\"/benefits\">For employers</a> &#183; <a href=\"/demo-app\">App demo</a> &#183; <a href=\"/answers\">Answers</a></nav>"
 const FOOT = "<footer><p><a href=\"/privacy-policy\">Privacy Policy</a> &#183; <a href=\"/consumer-health-data\">Consumer Health Data</a> &#183; <a href=\"/terms\">Terms of Service</a> &#183; <a href=\"/safety\">Safety</a> &#183; <a href=\"/cookie-policy\">Cookie Policy</a> &#183; <a href=\"/delete-account\">Delete your account</a></p><p><a href=\"https://discord.gg/WnASA2SfA\">Discord</a> &#183; <a href=\"https://escape-influencer.web.app/\">Influencer program</a> &#183; <a href=\"https://www.indiegogo.com/\">Back us on Indiegogo</a> &#183; <a href=\"mailto:hello@escapeapp.ai\">Contact</a> &#183; <a href=\"https://apps.apple.com/app/escape-ai-self-care-companion/id6751171187\">Download on the App Store</a> &#183; <a href=\"https://www.instagram.com/escapeselfcare\">Instagram</a> &#183; <a href=\"https://www.tiktok.com/@escapeselfcare\">TikTok</a> &#183; <a href=\"https://www.facebook.com/profile.php?id=61596011750533\">Facebook</a> &#183; <a href=\"https://www.linkedin.com/company/escapeappai/\">LinkedIn</a></p><p>Escape is a self-care app from Escape Enterprises LLC. It is not therapy or medical care.</p></footer>"
 
 // Public paths -> page. Both the Framer page names and the site's own route names are listed.
