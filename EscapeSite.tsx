@@ -220,6 +220,9 @@ const ROUTES = {
     cookies: "/cookie-policy",
 }
 
+/** Escape Benefits for companies: a native Framer page outside this component, so links to it load the page. */
+const EMPLOYERS_HREF = "/benefits"
+
 /** The orb gate: each mood tints the site and opens the part of it that fits that feeling. */
 const MOOD_PATHS: Record<MoodId, { title: string; line: string; href: string }> = {
     calm: { title: "Slow down", line: "Start with the whole of Escape", href: ROUTES.home },
@@ -1543,13 +1546,16 @@ const __SiteNav = (() => {
             return () => { root.classList.remove("esc-menu-open"); window.removeEventListener("keydown", k); window.removeEventListener("resize", r) }
         }, [open])
 
-        const links: { key: PageKey; label: string; href: string; soon?: boolean }[] = [
+        // "For employers" is a real Framer page (/benefits), not one of this component's pages, so its
+        // link is a normal page load and it is never the current page here.
+        const links: { key: PageKey | "employers"; label: string; href: string; soon?: boolean }[] = [
             { key: "home", label: "Home", href: p.homeHref },
             { key: "lucille", label: "Lucille AI", href: p.lucilleHref },
             { key: "marketplace", label: "Marketplace", href: p.marketplaceHref },
             { key: "pricing", label: "Pricing", href: p.pricingHref },
             { key: "innerverse", label: "Innerverse", href: p.innerverseHref },
             { key: "beta", label: "App Testing", href: p.betaHref },
+            { key: "employers", label: "For employers", href: EMPLOYERS_HREF },
         ]
         const light = s.tone === "light"
 
@@ -1618,7 +1624,7 @@ const __SiteNav = (() => {
     .nav-mark{font-size:20px;letter-spacing:.14em;color:var(--esc-ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
     .nav-mark sup{font-size:.45em;letter-spacing:0;margin-left:2px}
     .nav-links{list-style:none;display:flex;gap:4px;margin:0 auto;padding:0}
-    .nav-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--esc-muted);text-decoration:none;font-size:15px;font-weight:500;transition:color .3s,background .3s}
+    .nav-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap;padding:0 14px;border-radius:999px;color:var(--esc-muted);text-decoration:none;font-size:15px;font-weight:500;transition:color .3s,background .3s}
     .nav-links a:hover{color:var(--esc-ink);background:var(--esc-glass2)}
     .nav-links a.on{color:var(--esc-ink);background:linear-gradient(160deg,var(--esc-glass1),var(--esc-glass2));box-shadow:inset 0 0 0 1px var(--esc-border)}
     .nav-soon{font-size:11px;color:var(--esc-gold);border:1px solid color-mix(in oklab,var(--esc-gold) 50%,transparent);border-radius:999px;padding:1px 7px}
@@ -1635,8 +1641,9 @@ const __SiteNav = (() => {
     .nav-sheet li a[aria-current="page"]{color:var(--esc-accent)}
     .nav-sheet-mood{display:flex;align-items:center;gap:12px;color:var(--esc-muted);text-decoration:none;min-height:54px;padding:0 6px}
     .nav-sheet .esc-btn{width:100%}
-    @container (max-width:1060px){.nav-links a{padding:0 10px;font-size:14px}}
-    @container (max-width:900px){.nav-links,.nav-cta{display:none}.nav-burger{display:grid}.nav{padding-left:18px;background:var(--esc-nav);border-color:var(--esc-border);box-shadow:var(--esc-shadow);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}.nav-burger,.nav-burger:hover{background:var(--esc-ink);color:var(--esc-bg);border-color:var(--esc-ink)}}
+    @container (max-width:1200px){.nav-links a{padding:0 10px;font-size:14px}}
+    @container (max-width:1100px){.nav-links{display:none}.nav-burger{display:grid}.nav{padding-left:18px;background:var(--esc-nav);border-color:var(--esc-border);box-shadow:var(--esc-shadow);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}.nav-burger,.nav-burger:hover{background:var(--esc-ink);color:var(--esc-bg);border-color:var(--esc-ink)}}
+    @container (max-width:900px){.nav-cta{display:none}}
     `
 
     SiteNav.defaultProps = {
@@ -1710,7 +1717,7 @@ const __SiteFooter = (() => {
      */
     function SiteFooter(p: Props) {
         const cols = [
-            { title: "Product", links: [["Lucille AI", ROUTES.lucille], ["Pricing", ROUTES.pricing], ["App demo", ROUTES.demo], ["Innerverse", ROUTES.innerverse], ["Answers", "/answers"], ["Discord", LINKS.discord]] },
+            { title: "Product", links: [["Lucille AI", ROUTES.lucille], ["Pricing", ROUTES.pricing], ["App demo", ROUTES.demo], ["Innerverse", ROUTES.innerverse], ["For employers", EMPLOYERS_HREF], ["Answers", "/answers"], ["Discord", LINKS.discord]] },
             { title: "Rewards", links: [["Marketplace", ROUTES.marketplace], ["Influencer program", LINKS.influencers], ["Back us on Indiegogo", LINKS.indiegogo], ["Beta Discord", LINKS.discord], ["App testing", ROUTES.beta]] },
             { title: "Company", links: [["Privacy Policy", ROUTES.privacy], ["Consumer Health Data", ROUTES.health], ["Terms of Service", ROUTES.terms], ["Safety", ROUTES.safety], ["Cookie Policy", ROUTES.cookies], ["Contact", `mailto:${p.contactEmail}`]] },
         ]
